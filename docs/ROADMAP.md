@@ -2,8 +2,8 @@
 
 **Status:** active planning contract
 **Last reviewed:** 15 December 2026 (2.0.0)
-**Release target:** 2.0.0
-**Active phase:** 2.0.0 release qualification
+**Current release:** 2.0.0
+**Active phase:** Maintenance and feedback
 
 This roadmap translates real-world feedback and exploratory testing into ordered,
 reviewable work. The normative behaviour of the current plugin remains defined in
@@ -26,7 +26,7 @@ Interactive maps, geocoding, ticketing and attendee management remain outside th
 roadmap. The plugin continues to favor a small, native WordPress core over a broad
 event-management suite.
 
-## 2.0.0 — Optional event management with MCP
+## 2.0.0 — Optional event management with MCP (released 15 December 2026)
 
 The owner tested draft creation and subsequent manual publication. ADR-116
 extends the pilot with confirmed publication and editing of the connection's
@@ -35,8 +35,8 @@ feature sequence. Recurring edits, bulk writes
 and builder generation remain outside this release.
 
 See the [test guide](AI-MCP-TESTING.md) and [beta report](QA-REPORT-2.0.0-beta.1.md).
-Publication was authorized on 15 December 2026. See the
-[release report](QA-REPORT-2.0.0.md) for qualification and distribution status.
+The GitHub and WordPress.org downloads contain the same 398 files. See the
+[release report](QA-REPORT-2.0.0.md) for qualification and publication details.
 
 ## Maintenance release — 1.1.3 (released 19 November 2026)
 

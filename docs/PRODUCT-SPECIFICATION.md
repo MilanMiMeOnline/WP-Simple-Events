@@ -3,7 +3,7 @@
 **Status:** normative product and technical contract
 **Last reviewed:** 15 December 2026 (2.0.0)
 **Current stability phase:** 2.0.0 with the existing 1.x data contract
-**Release target:** 2.0.0. See the [release report](QA-REPORT-2.0.0.md) for publication status.
+**Current release:** 2.0.0, published on 15 December 2026. See the [release report](QA-REPORT-2.0.0.md).
 **Maintainer:** MiMe
 
 This document defines what MiMe Simple Events and Calendar must do and the boundaries it
