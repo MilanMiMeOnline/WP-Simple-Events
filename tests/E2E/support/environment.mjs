@@ -151,6 +151,9 @@ export async function startE2EEnvironment() {
 		configuration.core = requestedCore;
 	}
 
+	// Keep unrelated dashboard feeds and update requests out of local editor journeys.
+	// WordPress still permits loopback requests to the test site.
+	configuration.config.WP_HTTP_BLOCK_EXTERNAL = true;
 	configuration.plugins = [ pluginPath, fixturePluginPath ];
 
 	await rm( configDirectory, { force: true, recursive: true } );

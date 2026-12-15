@@ -80,3 +80,14 @@ of those early private test packages.
 For the detailed lifecycle guarantees, see the
 [Install, upgrade and lifecycle contract](UPGRADE-CONTRACT.md) and
 [uninstall contract](UNINSTALL-CONTRACT.md).
+
+## Optional AI assistance (2.0.0)
+
+AI access is disabled by default. Connecting a client can transfer selected
+public event data and that account's own draft text to the chosen AI provider.
+MiMe itself has no outbound model calls, hosted AI service or request-payload
+logging. Use a separate limited user and revoke Application Passwords separately
+from the MiMe toggle. The optional publisher role can publish through native
+WordPress even after MCP is disabled. Change the role too if this is unwanted. Operational replay records contain hashes, actor/event IDs
+and state for seven days; they are removed on uninstall even when event content
+is retained. See [the test guide](AI-MCP-TESTING.md) before connecting a test site.

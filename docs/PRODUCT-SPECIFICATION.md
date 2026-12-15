@@ -1,9 +1,9 @@
 # MiMe Simple Events and Calendar — product specification
 
 **Status:** normative product and technical contract
-**Last reviewed:** 19 November 2026 (maintenance; public contract unchanged)
-**Current stability phase:** stable 1.x compatibility baseline
-**Current public release:** 1.1.3, qualified and published on GitHub and WordPress.org
+**Last reviewed:** 15 December 2026 (2.0.0)
+**Current stability phase:** 2.0.0 with the existing 1.x data contract
+**Release target:** 2.0.0. See the [release report](QA-REPORT-2.0.0.md) for publication status.
 **Maintainer:** MiMe
 
 This document defines what MiMe Simple Events and Calendar must do and the boundaries it
@@ -491,7 +491,8 @@ that disclosure boundary clear.
 
 Every external value is untrusted. URLs are restricted to HTTP(S), input is
 sanitized, and output is escaped for its exact context. Direct database access is
-prohibited outside the documented occurrence-table lifecycle, projection,
+prohibited outside the narrow insert-only AI reservation adapter (ADR-114) and
+the documented occurrence-table lifecycle, projection,
 generation-cleanup and read adapters. Those adapters may use only typed internal
 query objects, validated table identifiers, prepared values, bounded result sets
 and the established public-event eligibility boundary. Dynamic includes, unsafe
@@ -513,7 +514,9 @@ The settings page provides only product-level controls:
 - explicit uninstall cleanup opt-in.
 
 Deactivation never deletes content. Uninstall preserves events, terms and settings
-unless an administrator enabled the clearly warned cleanup option. Shared Media
+unless an administrator enabled the clearly warned cleanup option. AI operational
+reservations, opt-in and the dedicated AI role are always removed on uninstall
+(ADR-114); resulting event drafts follow normal content retention. Shared Media
 Library files remain untouched. Cleanup is capability-protected, fail-safe and
 batched through WordPress APIs. The complete contract is in
 [UNINSTALL-CONTRACT.md](UNINSTALL-CONTRACT.md).
@@ -602,3 +605,36 @@ search, reusable venues/organizers, imports, synchronization, community
 submissions, interactive maps, ticketing and attendee management remain outside
 the 1.0 contract. No roadmap item changes the supported product until its
 specification, tests and release are complete.
+
+
+## 22. Optional AI event management (2.0.0)
+
+ADR-116 extends the ADR-114 draft pilot. The dedicated WordPress MCP Adapter
+0.7.3 server is single-site only and off by default. It exposes get-context,
+search-events, get-event, list-terms, create-draft, update-event and publish-event.
+Private, protected and other authors' unpublished events stay hidden. The client
+may send selected event data to its provider. MiMe makes no AI calls.
+
+An administrator must opt in and assign a separate assistant account. It can
+read public events and its own drafts and create one-off drafts. A second
+switch enables partial edits to its own one-off drafts. A third switch and
+the MiMe AI event publisher role enable separate, explicitly confirmed
+publication of an existing draft. Editing a published event requires both
+switches, that role and fresh confirmation. Never promote an existing user.
+All actions require current capabilities. Native WordPress rights apply outside
+the MCP server too. An MCP flag conveys the client's confirmation, with no
+independent WordPress approval screen.
+
+An update accepts title, plain description, local dates, all-day state, venue,
+address, existing category/tag IDs and an accessible featured image ID. Keep
+the stored timezone, omitted fields and unknown ends. Protect formatted
+descriptions and builder content. Reuse native event validation and REST.
+Never support arbitrary metadata, deletion, bulk edits, scheduled publication,
+recurrence changes or template generation. A fresh event version, editor-lock
+check and per-event reservation guard writes. See the permission matrix.
+
+Share a 50-request UTC daily write budget per site and seven-day replay
+protection across the three writes. Re-read authorized results on retries.
+Check uncertain results in WordPress. Remove AI roles, settings, locks and
+operational records on uninstall independently of event retention. Ordinary
+event features work without an adapter.

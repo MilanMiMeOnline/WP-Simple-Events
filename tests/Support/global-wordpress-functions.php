@@ -1367,6 +1367,17 @@ if ( ! function_exists( 'wp_json_encode' ) ) {
 	}
 }
 
+if ( ! function_exists( 'remove_role' ) ) {
+	/**
+	 * Remove a role definition in the isolated test state.
+	 *
+	 * @param string $role_name Role name.
+	 */
+	function remove_role( string $role_name ): void { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- WordPress test double.
+		WordPressState::remove_role( $role_name );
+	}
+}
+
 if ( ! function_exists( 'get_role' ) ) {
 	/**
 	 * Retrieve a configured role double.

@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       MiMe Simple Events and Calendar
  * Plugin URI:        https://github.com/MilanMiMeOnline/WP-Simple-Events
- * Description:       Lightweight one-off and recurring events for WordPress, Gutenberg, Elementor and Divi 5.
- * Version:           1.1.3
+ * Description:       Publish events and recurring schedules in a calendar, list or grid. Use Gutenberg, Elementor or Divi 5, with optional AI assistance for one-off events.
+ * Version:           2.0.0
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            MiMe
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPSE_VERSION', '1.1.3' );
+define( 'WPSE_VERSION', '2.0.0' );
 define( 'WPSE_PLUGIN_FILE', __FILE__ );
 define( 'WPSE_PLUGIN_DIR', __DIR__ );
 

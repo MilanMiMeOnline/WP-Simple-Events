@@ -35,3 +35,13 @@ The implementation uses WordPress deletion APIs rather than direct SQL. Events a
 Network-wide activation remains blocked, but the plugin can be activated separately on individual sites. During plugin deletion, sites are enumerated in batches of 100. Each site is switched and restored with WordPress APIs, and only that site's own opt-in controls its data. One site's destructive choice never authorizes deletion on another site.
 
 On very large networks the bounded queries prevent unbounded result sets, but total uninstall execution time remains proportional to the number of sites and events.
+
+## Optional AI operational state (2.0.0)
+
+Regardless of content-retention choice, uninstall clears the AI cleanup job,
+request, slot, lock and cursor options, `wpse_ai_enabled`, `wpse_ai_edit`,
+`wpse_ai_live` and both dedicated AI roles.
+The saved event drafts are ordinary events and follow the existing content
+retention choice. User accounts and WordPress Application Passwords are not
+MiMe-owned and are not deleted; revoke them separately. Deactivation clears the
+cleanup job but preserves reservations, preventing unsafe replay on reactivation.

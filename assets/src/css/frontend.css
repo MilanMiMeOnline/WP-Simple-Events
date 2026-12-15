@@ -742,6 +742,18 @@
 	color: var(--wpse-calendar-button-hover-text);
 }
 
+@media (forced-colors: active) {
+
+	.wpse-calendar .fc .wpse-calendar-button:not(:disabled):is(:hover, :focus-visible, :active, .is-selected) {
+		background-color: ButtonFace;
+		color: ButtonText;
+	}
+
+	.wpse-calendar .fc .wpse-calendar-button.is-selected {
+		text-decoration: underline;
+	}
+}
+
 .wpse-calendar-filters a:focus-visible,
 .wpse-calendar .fc a:focus-visible,
 .wpse-calendar-filters select:focus-visible,

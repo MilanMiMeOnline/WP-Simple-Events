@@ -91,12 +91,15 @@ test( 'keeps every custom REST route behind an explicit permission callback', ()
 	] );
 } );
 
-test( 'confines direct database access to reviewed occurrence adapters', () => {
+test( 'confines direct database access to reviewed occurrence and atomic-claim adapters', () => {
 	const directDatabaseFiles = [ ...runtimePhpSources.entries() ]
 		.filter( ( [ , source ] ) => source.includes( '$wpdb' ) )
 		.map( ( [ file ] ) => file );
 
+	// ADR-114 permits only the insert-only reservation boundary; the real WordPress
+	// integration interleaves claims and proves no overwrite or duplicate event.
 	assert.deepEqual( directDatabaseFiles, [
+		'src/Abilities/AiAtomicOptionClaim.php',
 		'src/Occurrence/OccurrenceReadRepository.php',
 		'src/Occurrence/OccurrenceTable.php',
 		'src/Occurrence/WordPressOccurrenceGenerationCleaner.php',

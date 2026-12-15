@@ -144,7 +144,7 @@ test( 'uses maintained Node 24 GitHub Actions without floating references', () =
 	);
 	assert.equal(
 		[ ...qualityWorkflow.matchAll( /node-version:\s*24/g ) ].length,
-		7,
+		8,
 	);
 } );
 
@@ -157,7 +157,7 @@ test( 'keeps bounded performance budgets executable and hosted', () => {
 	assert.match( qualityWorkflow, /npm run test:performance/ );
 	assert.match(
 		qualityWorkflow,
-		/WPSE_PERFORMANCE_CORE: WordPress\/WordPress#7\.1\.5$/m,
+		/WPSE_PERFORMANCE_CORE: WordPress\/WordPress#7\.2$/m,
 	);
 	assert.match( performanceBudgets, /500 published, password-free event series/ );
 	assert.match( performanceBudgets, /5,000 recurring occurrence rows/ );
@@ -174,9 +174,9 @@ test( 'keeps external WordPress QA inputs deterministic and available', () => {
 		/wordpress\/plugin-check-action@[a-f0-9]{40}[\s\S]*?wp-version: trunk/,
 	);
 	assert.match( qualityWorkflow, /^\s+- wordpress: '6\.9'$/m );
-	assert.match( qualityWorkflow, /^\s+- wordpress: '7\.1\.5'$/m );
-	assert.match( publicReadme, /^Tested up to: 7\.1$/m );
-	assert.match( wpEnvConfig, /"core": "WordPress\/WordPress#7\.1\.5"/ );
+	assert.match( qualityWorkflow, /^\s+- wordpress: '7\.2'$/m );
+	assert.match( publicReadme, /^Tested up to: 7\.2$/m );
+	assert.match( wpEnvConfig, /"core": "WordPress\/WordPress#7\.2"/ );
 	assert.match(
 		qualityWorkflow,
 		/https:\/\/github\.com\/wp-cli\/wp-cli\/releases\/download\/v2\.12\.0\/wp-cli-2\.12\.0\.phar/,
@@ -296,4 +296,28 @@ test( 'keeps public GitHub release notes consistent and user-facing', () => {
 		releaseNotesTemplate,
 		/Do not publish test counts, CI job lists, commit hashes, checksums/,
 	);
+} );
+
+test( 'qualifies the optional MCP adapter on both supported WordPress baselines', () => {
+	assert.match( qualityWorkflow, /^  mcp:$/m );
+	assert.match( qualityWorkflow, /wordpress: \['6\.9', '7\.2'\]/ );
+	assert.match( qualityWorkflow, /^      - run: npm run test:mcp$/m );
+	assert.match( qualityWorkflow, /^          WPSE_MCP_RUNTIME: docker$/m );
+	assert.equal( packageManifest.scripts[ 'test:mcp' ], 'node tools/mcp-playground.mjs' );
+} );
+
+test( 'keeps the WordPress summary and update notice within the directory limits and on the packaged version', () => {
+	const summary = publicReadme.trim().split( /\r?\n\s*\r?\n/ )[ 1 ];
+	assert.ok( summary && ! summary.includes( '\n' ) && Array.from( summary ).length <= 150 );
+	for ( const section of [ 'Changelog', 'Upgrade Notice' ] ) {
+		const body = publicReadme.split( '== ' + section + ' ==' )[ 1 ]?.trim();
+		assert.ok( body, 'Missing ' + section );
+		const [ heading, firstLine ] = body.split( /\r?\n/ );
+		assert.equal( heading, '= ' + packageManifest.version + ' =' );
+		assert.ok( firstLine.trim(), 'Missing update text in ' + section );
+		if ( section === 'Upgrade Notice' ) {
+			const notice = body.slice( heading.length ).trim().split( /\n=+ / )[ 0 ].trim();
+			assert.ok( Array.from( notice ).length <= 300, 'Keep the WordPress upgrade notice under 301 characters.' );
+		}
+	}
 } );

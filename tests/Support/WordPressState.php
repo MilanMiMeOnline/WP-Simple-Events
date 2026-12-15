@@ -1346,6 +1346,15 @@ final class WordPressState {
 	}
 
 	/**
+	 * Remove a role definition without deleting its users.
+	 *
+	 * @param string $role_name WordPress role name.
+	 */
+	public static function remove_role( string $role_name ): void {
+		unset( self::$roles[ $role_name ] );
+	}
+
+	/**
 	 * Configure the current capability result.
 	 *
 	 * @param bool $allowed Authorization result.

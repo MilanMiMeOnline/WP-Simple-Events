@@ -246,6 +246,7 @@ final class Plugin {
 		$event_duplicates->register();
 		$event_saves->register();
 		$event_settings->register();
+		( new \MiMe\WPSimpleEvents\Abilities\AiAbilities() )->register();
 		$occurrence_site_health->register();
 		$recurrence_assets->register();
 		$event_rest->register();

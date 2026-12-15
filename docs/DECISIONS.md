@@ -2475,3 +2475,157 @@ package verification and public artifact verification before reporting success.
 The combined release incorporates and supersedes the narrower existing XML
 update proposal #29 and obsolete pre-v7 calendar proposal #17; do not open
 duplicate dependency-only proposals. No additional runtime update is included.
+
+## ADR-114: Optional draft-only MCP pilot for 1.2.0
+
+**Status:** Accepted for local beta implementation — 20 November 2026
+
+The owner requested an updated analysis and a testable 1.2.0 candidate, explicitly
+without publication, and selected Codex on their computer as the first client.
+Start from released 1.1.3. No push, merge, tag, release or deployment is authorized.
+
+Register five private WordPress abilities (context, search, get, terms, create
+draft) and expose them only on the dedicated `wpse-events` adapter server. Use
+the separately installed official MCP Adapter 0.7.2, exact-version gated for
+this beta; GPL-2.0-or-later, maintained by WordPress contributors, no production
+Composer dependency. Removing the adapter removes the connection, not events.
+`meta.public`, `meta.show_in_rest` and `meta.mcp.public` stay false. Every callback
+rechecks site opt-in and capabilities, including retries. No arbitrary REST
+route, meta dictionary, post type, author, status, publication or update action.
+
+Opt-in is managed through Events > Settings. On explicit enablement, register
+a new `wpse_ai_assistant` role with read, event-create/edit-own, term assignment
+and `wpse_use_ai`/`wpse_create_ai_drafts`; never augment existing users or roles.
+An administrator assigns a separate account. Private/password-protected events
+and other users' drafts are excluded even for administrators. Reads return
+public events or the caller's own drafts in separate bounded scopes.
+
+Create uses the existing core REST route and MiMe validation/persistence hooks.
+Require an explicit all-day choice and a dated request key; preserve missing
+ends and site timezone, reject foreign timezone and invalid/DST wall times.
+Descriptions are plain text converted to safe paragraphs, with shortcode
+brackets encoded. Existing terms and readable image attachments are allowed;
+no downloads, builder data or recurrence writes. Verify stored values afterward.
+
+Use atomic insert-only reservations, never a transient or title match.
+Keys are `YYYY-MM-DD:UUIDv4` in UTC, accepted for seven days; new reservations
+require today's date. Bind request hashes to site, actor and normalized input.
+An existing result is re-read with current permissions. Pending/uncertain writes
+never retry automatically, even after a timeout. Different input conflicts.
+Reserve one of 50 daily site-wide slots before claiming a request; losing
+claimants release their slot. Persist only hashes, actor/ID/status and dates.
+A cursor-driven daily cleanup processes expired days in bounded batches;
+disabling preserves reservations until expiry, uninstall removes operational
+records and the opt-in regardless of event retention, and deactivation stops cron.
+No new table or universal exactly-once/rollback claim.
+
+Qualify the official adapter with HTTP JSON-RPC, WordPress authentication and
+a bounded Codex connection profile. HTTPS is required away from loopback; no
+tunnel or customer site is configured. Model interpretation remains owner
+acceptance work; deterministic protocol tests do not pretend to be an LLM test.
+The core plugin remains usable with the adapter absent and integration disabled.
+
+WordPress 6.9's actual registry rejects underscores in ability names. Therefore
+the qualified names use `wpse-events/…`, not the preliminary `wpse_events/…`
+proposal. This is required by the external API grammar; PHP globals, options,
+capabilities and hooks retain the `wpse_` prefix.
+
+### Reservation proof correction
+
+Inspection of WordPress 6.9/7.1.5 `add_option()` found an INSERT with ON DUPLICATE
+KEY UPDATE, so its preflight existence check is not a cross-process reservation.
+The API-only prototype is insufficient. `AiAtomicOptionClaim` is a narrowly
+approved additional database boundary: one prepared INSERT IGNORE into the
+WordPress-owned options table, only for validated `wpse_ai_` reservation/slot/
+cursor keys and internally constructed hashes/status records. The unique
+option_name index arbitrates claims; cache entries are invalidated after insert.
+All reads, updates and deletion continue through WordPress APIs. No raw input
+is serialized and no new table is introduced. Tests must interleave at the
+actual SQL execution boundary and prove the losing claimant cannot overwrite
+the winning result or create a second event.
+
+The beta intentionally supports single-site WordPress only. AI access fails
+closed on multisite pending a separate network qualification; ordinary MiMe
+events remain unaffected.
+
+### Local test database qualification correction
+
+Playground 3.1.44 defaults to six PHP/SQLite workers. A retained failing test
+showed two distinct ordinary `/wp/v2/posts` writes (outside MiMe event hooks)
+returning HTTP 201 and the same ID, with only the second title persisted. Thus
+its parallel database behavior cannot qualify this feature. Use one worker
+for the disposable owner demo and retain the deterministic SQL-boundary race
+test. Require the identical full MCP suite in Docker-backed WordPress/MariaDB
+for true HTTP concurrency; both CI baseline jobs use that mode. This is an
+explicit development-environment correction, not a weakened concurrency
+requirement or a production code workaround. The runtime archive is unchanged.
+
+## ADR-115: Maintain the local pilot for WordPress 7.2
+
+**Status:** Accepted for local testing, 15 December 2026.
+
+Keep the unchanged 6.9 minimum and exercise 7.2 as the current baseline.
+Require the separately installed official MCP Adapter 0.7.3 with a verified
+archive digest. Requalify all five tools, private reads, draft replay,
+revocation and uninstall on both baselines. Do not broaden AI permissions,
+change stored events, ship the adapter or publish this beta.
+
+Playground 3.1.68 supplies a fixed Git library, so remove the Git override.
+Inspection found a separate GitTree class in each bundle that does not use
+the library’s full reserved-name policy. Retain the ADR-112 checksum gate and
+extend its guard to NTFS stream aliases. Exercise both real parsers and the
+installed Git library. Update the vulnerable glob,
+minimatch, ws and cross-spawn resolutions (Dependabot #32). Keep the scoped
+braces depth guard. These are development tools only.
+
+Restrict the retained Playground demo to loopback, replace its predictable
+administrator password and keep all credentials outside the checkout.
+Avoid disrupting ordinary WordPress or sharing credentials between test runs.
+The local test database is disposable. Docker remains the concurrency gate.
+
+### Preserve strict input before WordPress 7.2 sanitization
+
+The new ability preparation step can coerce a JSON string to a boolean or
+integer before the execute callback sees it. Reject noncanonical types in
+the WordPress validation filter for the five MiMe abilities only, preserving
+earlier failures. Retain the existing callback checks for WordPress 6.9 and
+direct invocation. Native WordPress, other abilities and valid drafts must
+be unaffected. Test the original wire types through HTTP as well as PHP.
+
+### Preserve active calendar tabs in forced colors
+
+The WordPress 7.2 browser fixture rendered the active month tab at 1.02:1
+contrast with forced colors. Use the paired system button colors for the
+calendar's active controls in this mode and underline the selected view.
+Keep normal theme colors, focus outlines and the full accessibility check.
+
+## ADR-116: Prepare optional editing and publication for 2.0.0
+
+The owner tested draft creation followed by native editing and publication.
+For 2.0.0-beta.1 extend the dedicated MCP server with update-event and
+publish-event. Keep both switches off on upgrade. Limit edits to the
+connection's own one-off drafts. A separate publisher role and live switch
+allow publication of an existing draft and confirmed edits of its public
+version. Publishing is a separate command with no content fields. Require
+a fresh event version and an explicit live confirmation. A boolean conveys
+client intent, not independent evidence of human consent. WordPress account
+rights also apply outside MCP. Never promote existing accounts automatically.
+
+Use native REST saves, existing date validation and the shared daily request
+budget. Reuse ADR-114's insert-only claim for a short per-event mutex because
+add_option can overwrite a concurrent claim. Release it on completion and
+clean up abandoned claims with their request. Check the version and editor
+lock again immediately before the post update. Other plugins and native
+writers do not share this mutex, so this is not a database transaction.
+Protect rich layouts, recurring events and other authors. No deletion,
+bulk operations, uploads or scheduling. The public target is 2.0.0, subject
+to beta testing, release gates and owner approval.
+
+## ADR-117: Promote the reviewed 2.0.0 beta to the public release
+
+On 15 December 2026 the owner authorized publication to GitHub and WordPress.org
+after receiving the candidate, test results and revised listing. Promote the
+reviewed beta with release metadata and documentation changes only. Keep the
+default-off permissions and the same adapter version. Compare the runtime
+against the reviewed ZIP and require the complete release gates before merge
+and publication. See [the release report](QA-REPORT-2.0.0.md).

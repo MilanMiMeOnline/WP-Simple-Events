@@ -19,7 +19,7 @@ Use the applicable items before every handoff. Record anything not tested and wh
 - [ ] Output is escaped for its exact context.
 - [ ] Public queries expose only intended event statuses and fields.
 - [ ] Queries are bounded; no secret or personal data is logged.
-- [ ] Direct database access remains confined to the reviewed occurrence adapters.
+- [ ] Direct database access remains confined to the reviewed occurrence adapters and ADR-114 insert-only AI reservation adapter.
 - [ ] Authored runtime code adds no telemetry, remote request, visitor cookie or browser storage.
 - [ ] Dependency audit has no unreviewed high/critical finding.
 
@@ -42,6 +42,13 @@ Use the applicable items before every handoff. Record anything not tested and wh
 - [ ] Elementor widgets register and render on the supported 3.x and current tested 4.x versions.
 - [ ] Divi modules register and render only on the supported Divi 5 host; Divi absence remains inert.
 - [ ] Multiple shortcode, Elementor and Divi instances do not duplicate DOM IDs or request namespaces.
+
+## Optional MCP workflow
+
+- [ ] Verify all three switches default off and the original draft role cannot publish.
+- [ ] Create, edit, publish, reopen anonymously and confirm a live edit.
+- [ ] Reject stale versions, locked events, other authors, protected and recurring events.
+- [ ] Verify duplicate retries, partial failures, role revocation and uninstall cleanup.
 
 ## Delivery evidence
 

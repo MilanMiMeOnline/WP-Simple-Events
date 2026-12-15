@@ -4,6 +4,15 @@ MiMe Simple Events and Calendar keeps event publishing close to normal
 WordPress publishing. Start with the short route below, then open only the guide
 for the task you are working on.
 
+## Optional AI assistance
+
+Under **Events > Settings**, enable draft assistance to let a separate account
+turn a brief into a draft. Leave publishing off to review every event yourself.
+For direct publication, enable publishing and assign **MiMe AI event publisher**
+to the connected account. Enable editing separately to change its own events.
+Confirmed edits to live events take effect immediately. See the
+[local MCP setup and test guide](AI-MCP-TESTING.md) for limits and examples.
+
 ## The shortest route to a working events page
 
 1. [Install the plugin and publish one event](GETTING-STARTED.md).
