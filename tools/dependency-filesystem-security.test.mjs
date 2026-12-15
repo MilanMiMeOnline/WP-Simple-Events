@@ -31,8 +31,13 @@ for ( const consumer of [ 'glob', '@typescript-eslint/typescript-estree' ] ) {
 			const assert = require('node:assert/strict');
 			const {Minimatch} = require(process.argv[1]);
 			const pattern = Array(12).fill('**/../a/b').join('/');
-			const matcher = new Minimatch(pattern, {optimizationLevel: 2, braceExpandMax: 64});
-			assert.ok(matcher.set.length <= 64);
+			// The patched library refuses over-budget patterns instead of truncating them.
+			const options = {optimizationLevel: 2, braceExpandMax: 64};
+			assert.throws(() => new Minimatch(pattern, options), {
+				name: 'RangeError', message: "optimizationLevel 2: too many patterns from '**/..'"
+			});
+			const bounded = new Minimatch(Array(5).fill('**/../a/b').join('/'), options);
+			assert.ok(bounded.set.length > 0 && bounded.set.length <= 64);
 			const normal = new Minimatch('**/../a/b/**/../c/d', {optimizationLevel: 2});
 			assert.equal(normal.match('../a/b/../c/d'), true);
 			assert.equal(normal.match('x/a/b/y/c/d'), true);

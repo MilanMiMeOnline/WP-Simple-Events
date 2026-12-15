@@ -9,7 +9,7 @@ The project is developed in small, reviewable increments. The complete product c
 - Node.js 24 LTS and npm 11 or newer (`.nvmrc` selects the tested Node release)
 - `zip`, `zipinfo` and `unzip` for verified release packages
 - WP-CLI 2.12.0 when regenerating the translation catalogue
-- Docker only for the optional Docker-backed `wp-env` environment; the automated compatibility smoke journey uses WordPress Playground
+- Docker for the MCP concurrency qualification; ordinary compatibility smoke journeys use WordPress Playground
 
 ## Initial setup
 
@@ -24,9 +24,9 @@ the development-only `@wordpress/env` Git imports. This allows the patched
 enabled. Do not use `--ignore-scripts` for the final installation. See ADR-099 in
 `docs/DECISIONS.md`; an upstream version change requires reviewing this patch.
 
-The install step also checks and patches both Playground 3.1.44 tree parsers
-with the reserved-path protection from isomorphic-git 1.38.6 (ADR-112). Its
-embedded parser is independent of the scoped npm override. Unknown versions
+The install step also checks and patches both Playground 3.1.68 tree parsers
+with the reserved-path protection from isomorphic-git 1.44.19 (ADR-115). Its
+embedded parser is independent of the installed Git package. Unknown versions
 or source checksums fail closed; review the patch before upgrading Playground.
 
 Development file matching uses an exact, reviewed braces depth-guard fork until
@@ -105,3 +105,29 @@ Commits should be cohesive and use an imperative summary. Do not commit generate
 ## Review expectations
 
 A review must verify correctness against the specification, not only code style. It must also check permission boundaries, nonce handling, input validation, contextual escaping, query limits, time-zone behaviour, accessibility, translations, backward compatibility and test quality.
+
+## Optional MCP qualification
+
+`npm run test:mcp` builds the staging package and runs a disposable real
+WordPress + official MCP Adapter test on port 8892 (override with `WPSE_MCP_PORT`), including authenticated
+HTTP MCP initialization/discovery/tools, privacy, schema, native save, editing, explicit publication, retry
+and interleaved atomic claims, interrupted saves, revocation, cleanup and
+retained-content uninstall. The adapter version and checksum are pinned in
+`tools/mcp-adapter.json`; it is not bundled. `WPSE_MCP_CORE` selects 6.9 or
+7.2; `WPSE_MCP_ADAPTER_ZIP` can reuse an already verified local archive.
+The fixture has a random private token and only runs in a local environment.
+For the local owner demo, the runner uses the existing pinned Playground CLI
+with one worker and waits for its completed blueprint Ready message before HTTP.
+Multiple Playground SQLite workers were observed losing ordinary core-post
+writes; they are not a valid database concurrency oracle. Set
+`WPSE_MCP_RUNTIME=docker` to qualify the same suite against real MariaDB/Apache
+concurrency. Both WordPress versions in CI require that Docker mode. The
+deterministic lost-claim interleaving remains mandatory in both modes. No
+assertion, budget or dependency patch is introduced to hide the SQLite failure.
+
+`npm run test:mcp -- --keep` retains a disposable owner test site and writes
+private connection details outside the repository; it skips destructive final
+credential/uninstall checks, so run the ordinary command first. Follow
+[AI-MCP-TESTING.md](docs/AI-MCP-TESTING.md). Never commit credentials or connect
+an administrator account. Test natural-language interpretation separately;
+a protocol pass is not an LLM acceptance result.

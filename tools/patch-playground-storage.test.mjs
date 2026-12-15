@@ -19,7 +19,7 @@ test( 'storage patch is repeatable and refuses unexpected source', () => {
 test( 'storage patch rejects an unknown release before touching its files', async () => {
 	const directory = await mkdtemp( join( tmpdir(), 'wpse-storage-version-' ) );
 	try {
-		await writeFile( join( directory, 'package.json' ), '{"version":"3.1.45"}' );
+		await writeFile( join( directory, 'package.json' ), '{"version":"3.1.69"}' );
 		await assert.rejects( patchStorage( directory ), /Review the Git tree guard/ );
 	} finally {
 		await rm( directory, { recursive: true, force: true } );
@@ -28,14 +28,14 @@ test( 'storage patch rejects an unknown release before touching its files', asyn
 
 test( 'storage patch validates both module formats before writing either', async () => {
 	const directory = await mkdtemp( join( tmpdir(), 'wpse-storage-validation-' ) );
-	const file = 'isomorphic-git-internals-DwkB8rfP.js';
+	const file = 'isomorphic-git-internals-q9qu31T4.js';
 	const installed = await readFile( new URL( `../node_modules/@wp-playground/storage/${ file }`, import.meta.url ), 'utf8' );
 	// Restore the reviewed original in this fixture so any partial patch would be visible.
 	const original = installed.replace( /\/\* wpse-storage-path-guard \*\/[\s\S]*?\/\* wpse-storage-path-guard-end \*\/\n/, '' );
 	try {
-		await writeFile( join( directory, 'package.json' ), '{"version":"3.1.44"}' );
+		await writeFile( join( directory, 'package.json' ), '{"version":"3.1.68"}' );
 		await writeFile( join( directory, file ), original );
-		await writeFile( join( directory, 'isomorphic-git-internals-oTG5Z0SU.cjs' ), 'changed' );
+		await writeFile( join( directory, 'isomorphic-git-internals-6_zuUQYY.cjs' ), 'changed' );
 		await assert.rejects( patchStorage( directory ), /Unexpected Playground/ );
 		assert.equal( await readFile( join( directory, file ), 'utf8' ), original );
 	} finally {

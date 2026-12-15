@@ -14,6 +14,7 @@ Use the verified WP-CLI installation guidance from the official WP-CLI project. 
 ## Candidate preparation
 
 1. Make the version identical in `mime-simple-events-calendar.php`, `WPSE_VERSION`, `readme.txt` and `package.json`.
+   Match the newest Changelog and Upgrade Notice headings in `readme.txt` to that version. Check the public summary and the upgrade message before packaging.
 2. Confirm `LICENSE` is present and the public metadata still declares `GPL-2.0-or-later`.
 3. Regenerate translations with `npm run i18n:pot` and verify them with `npm run i18n:check`.
 4. Run `composer validate --strict`, `composer qa` and `npm run qa`.
@@ -29,10 +30,14 @@ Use the verified WP-CLI installation guidance from the official WP-CLI project. 
 
    ```sh
    WPSE_SMOKE_CORE='WordPress/WordPress#6.9' WPSE_SMOKE_PHP='8.2' WPSE_SMOKE_PLUGIN_PATH='.release/mime-simple-events-calendar' npm run test:smoke
-   WPSE_SMOKE_CORE='WordPress/WordPress#7.1.5' WPSE_SMOKE_PHP='8.2' WPSE_SMOKE_PLUGIN_PATH='.release/mime-simple-events-calendar' npm run test:smoke
+   WPSE_SMOKE_CORE='WordPress/WordPress#7.2' WPSE_SMOKE_PHP='8.2' WPSE_SMOKE_PLUGIN_PATH='.release/mime-simple-events-calendar' npm run test:smoke
    ```
 
-9. Require the GitHub Actions `Bounded performance budgets`, `Release archive
+9. Run the authenticated MCP suite against WordPress 6.9 and 7.2 with
+   `WPSE_MCP_RUNTIME=docker` and the matching `WPSE_MCP_CORE`. Require both
+   the limited and publisher scenarios, competing writes, replay and revocation.
+   Keep the adapter, credentials and disposable test fixtures out of the archive.
+10. Require the GitHub Actions `Bounded performance budgets`, `Release archive
    and Plugin Check` and `Historical install and lifecycle matrix` jobs to pass.
    Plugin Check runs in
    strict mode against `.release/mime-simple-events-calendar`; the matrix uses

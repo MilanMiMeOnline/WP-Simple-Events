@@ -1,9 +1,64 @@
 # Functionele en technische analyse van AI en MCP voor MiMe
 
-**Datum:** 14 oktober 2026  
-**Status:** ontwerpvoorstel voor toekomstige ontwikkeling  
-**Prioriteit:** na kwalificatie van FullCalendar 7, volgens ADR-101  
-**Onderzochte basis:** MiMe 0.9.0, hoofdbranch `abdf9f162d581d5154be6d4d043119e7fe02b169`
+**Bijgewerkt:** 15 december 2026
+**Status:** 2.0.0. ADR-116 vervangt de eerdere afbakening tot concepten.
+De analyse hieronder beschrijft ook de historische pilot en latere opties.
+Voor het actuele gedrag gelden [de specificatie](PRODUCT-SPECIFICATION.md)
+en [de rechtenmatrix](SECURITY-PERMISSION-MATRIX.md). De nieuwe versie kan
+eigen eenmalige events bewerken en publiceren met aparte rechten. De client
+vraagt bevestiging. Er is geen afzonderlijke goedkeuringsstap in WordPress.
+**Prioriteit:** FullCalendar 7 is gekwalificeerd; optioneel eventbeheer volgens ADR-116
+**Actuele basis:** MiMe 1.1.3, hoofdbranch `0f9229d`; oorspronkelijke analyse: 0.9.0
+
+
+## Historisch besluit voor 1.2.0-beta.1 (vervangen door ADR-116)
+
+De eigenaar heeft de bouw van een lokale beta toegestaan en **Codex op de eigen
+computer** gekozen. Publicatie blijft uitgesloten. ADR-114 legt het concrete
+contract vast; hieronder blijven toekomstgerichte onderdelen herkenbaar als
+latere fasen, niet als functies van de beta.
+
+- Uitgangspunt is 1.1.3: bestaande kleuren, PostalAddress, herhalingen en vooral
+  ontbrekende einduren blijven behouden. Een onbekend einduur wordt niet naar
+  het beginuur of de interne einde-daggrens vertaald in toolresultaten.
+- Vijf acties: sitecontext, evenementen zoeken, één evenement lezen, bestaande
+  termen opzoeken en één eenmalig concept maken. Geen update/publiceer/delete.
+- Officiële MCP Adapter **0.7.3**, gepubliceerd 10 december 2026, afzonderlijk
+  geïnstalleerd en voor deze beta exact vastgezet. Eigen server `wpse-events`;
+  expliciet verborgen voor generieke ability-REST en default-server-discovery.
+- Deze beta ondersteunt één WordPress-site; AI staat op multisite geblokkeerd.
+- Standaard uit. Een aparte rol/account krijgt uitsluitend eventconceptrechten.
+  Opt-in en rechten worden bij elke uitvoering opnieuw gecontroleerd.
+- Lezen is beperkt tot openbare wachtwoordvrije events of eigen concepten.
+  Maximaal 20 resultaten, pagina 1–100; geen privé-inhoud, verborgen aantallen,
+  buildermetadata of volledige site-export.
+- Aanmaken gaat via de bestaande WordPress REST-controller, met gedeelde
+  datumvalidatie, taxonomie-/mediarechten en verificatie van opgeslagen waarden.
+  Omschrijvingen zijn platte tekst met veilige alinea's; geen uitvoerbare
+  shortcodes, blokcode, scripts of externe downloads.
+- Herhaalbescherming gebruikt een unieke, alleen-toevoegende optie-reservering.
+  De gewone add_option-API overschrijft bij een race en bleek onvoldoende;
+  ADR-114 documenteert daarom één strikt begrensde INSERT IGNORE-adapter. Sleutel is
+  `UTC-datum:UUIDv4`, zeven dagen geldig; nieuwe reserveringen alleen vandaag.
+  Maximaal 50 nieuwe opdrachten per site per UTC-dag. Opslag bevat alleen
+  hashes, acteur, ID en resultaatstatus. Bij een onbekende uitkomst wordt niet
+  opnieuw aangemaakt. Verlopen sleutels worden altijd geweigerd, ook na cleanup.
+- Opschoning werkt met een dagcursor en begrensde batches, ook na gemiste cron.
+  Uitschakelen blokkeert direct; credentials worden apart in WordPress ingetrokken.
+- Eerste profiel: Codex lokaal naar de eigen testsite, met HTTP op loopback
+  of HTTPS daarbuiten. Application Passwords beperken zichzelf niet tot MiMe;
+  daarom blijft het beperkte account essentieel. OAuth is geen betaonderdeel.
+
+De oude aannames over nog te kiezen client, adapterrelease en opslag worden
+hiermee vervangen. De afzonderlijke kwalificatie legt vast wat daadwerkelijk
+getest is; een werkend protocol bewijst nog geen probleemloze taalinterpretatie.
+
+Actuele primaire bronnen: [Adapter 0.7.3](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.3),
+[Abilities API](https://developer.wordpress.org/apis/abilities-api/),
+[Codex MCP](https://developers.openai.com/codex/mcp/). De releasebron is lokaal
+geïnspecteerd, inclusief exposure, eigen serverregistratie en foutafhandeling.
+
+## Oorspronkelijke functionele en technische onderbouwing
 
 MiMe kan een AI-assistent in staat stellen evenementen te beheren via gewone
 taal. De bestaande WordPress-inhoud, validatie en weergave zijn hiervoor een
@@ -14,7 +69,7 @@ Alleen een MCP-endpoint toevoegen is onvoldoende voor een betrouwbare integratie
 De aanbevolen eerste oplevering ondersteunt evenementen opzoeken en eenmalige
 evenementen als concept aanmaken. Publiceren en complexe wijzigingen volgen na
 afzonderlijke kwalificatie. MiMe blijft volledig werken zonder AI, MCP Adapter
-of abonnement bij een modelaanbieder. Deze analyse verandert geen pluginwerking.
+of abonnement bij een modelaanbieder. De oorspronkelijke analyse veranderde geen pluginwerking; de actuele scope staat in ADR-116 en de productspecificatie.
 
 ## Functioneel resultaat
 
@@ -43,7 +98,7 @@ filters en gekozen categorieën; publicatie garandeert niet iedere plaatsing.
 | Evenement met titel, tekst, datum en locatie | Eerste oplevering |
 | Bestaande categorieën, tags en uitgelichte afbeelding gebruiken | Eerste oplevering, met rechtencontrole |
 | De bestaande detailvormgeving gebruiken | Automatisch via de huidige templatehiërarchie |
-| Eenvoudige beschrijving met paragrafen en lijsten | Eerste oplevering, beperkte veilige opmaak |
+| Eenvoudige beschrijving met paragrafen | Eerste oplevering, platte tekst naar veilige alinea’s |
 | Een bestaande concepttekst aanpassen | Na kwalificatie van conflictdetectie |
 | Publiceren of een gepubliceerd evenement wijzigen | Volgende fase met afzonderlijk beleid |
 | Een volledige Elementor- of Divi-layout ontwerpen | Apart project; niet inbegrepen |
@@ -65,7 +120,7 @@ voorstel. Kosten voor de gekozen AI-dienst staan los van de plugin.
   Ontbrekende gegevens mogen in een concept blijven ontbreken; publicatie volgt
   de bestaande volledigheidsregels.
 - Begin, einde, hele-dag-status en tijdzone worden teruggetoond zoals opgeslagen.
-  Een ontbrekend einde volgt de bestaande normalisatie; geen stil verzonnen duur.
+  Een ontbrekend getimed einde blijft leeg; geen stil verzonnen duur of publieke einde-daggrens.
 - Bestaande evenementen behouden hun opgeslagen tijdzone. Een sitewijziging mag
   bij een tekstaanpassing niet ongemerkt de evenementtijd veranderen.
 - Niet-bestaande en dubbelzinnige lokale tijden tijdens de zomertijdwissel blijven
@@ -173,15 +228,15 @@ anders worden weergegeven; het definitieve contract krijgt eigen versietests.
 
 | Ability | Invoer en resultaat | Eerste beschikbaarheid |
 | --- | --- | --- |
-| `wpse_events/get-context` | Site-identiteit, tijdzone, actuele tijd, ondersteunde acties, grenzen en rechten | Pilot |
-| `wpse_events/search-events` | Begrensde filters en paginering; samenvattingen met exacte IDs | Pilot |
-| `wpse_events/get-event` | Exact evenement-ID; alleen toegestane velden en versiefingerprint | Pilot |
-| `wpse_events/list-terms` | Alleen eventcategorieën en eventtags, begrensd | Pilot |
-| `wpse_events/create-draft` | Eenmalig evenement en idempotentiesleutel; ID, conceptstatus en bewerklink | Pilot |
-| `wpse_events/update-draft` | Exact ID, expliciete veldwijzigingen en verwachte versie | Na concurrency-gate |
-| `wpse_events/publish-event` | Exact concept en actuele versie, publicatiebeleid | Fase 2 |
-| `wpse_events/update-event` | Voorstel voor bestaand publiek evenement met wijzigingssamenvatting | Fase 2 |
-| `wpse_events/preview-recurrence` en `apply-recurrence` | Exacte reeks, scope, revisie en previewbewijs | Fase 3 |
+| `wpse-events/get-context` | Site-identiteit, tijdzone, actuele tijd, ondersteunde acties, grenzen en rechten | Pilot |
+| `wpse-events/search-events` | Begrensde filters en paginering; samenvattingen met exacte IDs | Pilot |
+| `wpse-events/get-event` | Exact evenement-ID; alleen toegestane velden en versiefingerprint | Pilot |
+| `wpse-events/list-terms` | Alleen eventcategorieën en eventtags, begrensd | Pilot |
+| `wpse-events/create-draft` | Eenmalig evenement en idempotentiesleutel; ID, conceptstatus en bewerklink | Pilot |
+| `wpse-events/update-draft` | Exact ID, expliciete veldwijzigingen en verwachte versie | Na concurrency-gate |
+| `wpse-events/publish-event` | Exact concept en actuele versie, publicatiebeleid | Fase 2 |
+| `wpse-events/update-event` | Voorstel voor bestaand publiek evenement met wijzigingssamenvatting | Fase 2 |
+| `wpse-events/preview-recurrence` en `apply-recurrence` | Exacte reeks, scope, revisie en previewbewijs | Fase 3 |
 
 Een voorstel voor `create-draft` gebruikt begrijpelijke velden zoals `title`,
 `description`, `start_local`, `end_local`, `timezone`, `all_day`, `venue`,
@@ -232,7 +287,7 @@ zijn. MiMe gaat niet zelf een OAuth-server bouwen.
 [WordPress-authenticatie](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/),
 [MCP-autorisatie](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
 
-De eerste verbindingsproef kiest één concrete client en versie. Het ondersteunde
+De eerste verbindingsproef gebruikt Codex op de eigen computer. Het ondersteunde
 profiel wordt pas gepubliceerd na een end-to-end-test. Een cloudclient kan niet
 zonder meer een lokale WordPress-site bereiken; geen automatische publieke
 tunnel. Sleutels horen in de beveiligde connectorconfiguratie, nooit in een
@@ -262,11 +317,11 @@ multisite is servergebonden, niet een vrij argument waarmee het model van site
 kan wisselen. Browseracties behouden de WordPress nonce-controle; externe
 authenticatie krijgt geen nagemaakte browsernonce.
 
-De actuele Adapter-documentatie beschrijft een fallback naar ingelogd-zijn bij
-een exception in een transport-permission-callback. Daarom mag die callback
-nooit de enige bescherming zijn: eigen controles moeten bij fouten weigeren,
-en foutinjectie moet dit op de gekozen release aantonen.
-[Transport permissions](https://raw.githubusercontent.com/WordPress/mcp-adapter/trunk/docs/guides/transport-permissions.md).
+De oorspronkelijke analyse signaleerde een permissie-fallback bij exceptions.
+Inspectie van de vastgezette Adapter 0.7.3 toont inmiddels een fail-closed
+`HttpTransport::check_permission()`: zowel WP_Error als Throwable weigeren
+toegang. MiMe behoudt daarnaast de eigen opt-in-, actie- en objectcontroles.
+[Bron op 0.7.3](https://github.com/WordPress/mcp-adapter/blob/v0.7.3/includes/Transport/HttpTransport.php).
 
 Abilities alleen registreren is bovendien iets anders dan ze via MCP of REST
 zichtbaar maken. De huidige Adapter documenteert verschillende exposure-flags
@@ -286,14 +341,13 @@ met dezelfde invoer verwijst naar hetzelfde resultaat; andere invoer met dezelfd
 sleutel geeft een conflict. Een tweede gelijktijdige aanroep mag geen tweede
 evenement maken. Alleen zoeken naar een gelijke titel is onvoldoende.
 
-Hiervoor ontbreekt nog een duurzaam opdrachtenregister. De eerste technische
-proef moet aantonen of WordPress-primitieven zonder nieuwe tabel voldoende zijn
-voor reservering, resultaat en herstel na procesuitval. Een transient of een
-losse “bestaat al?”-controle is geen garantie. Zonder bewezen oplossing wordt
-automatisch opnieuw aanmaken geblokkeerd bij een onbekende uitkomst. Bewaar geen
-volledige prompts in dit register. Bewaartermijn, capaciteit, verwijdering en
-gedrag van verlopen sleutels worden vóór implementatie vastgelegd; geen eeuwige
-exact-once-belofte. Nieuwe SQL of een tabel vereist een aparte ADR.
+ADR-114 legt hiervoor het gerealiseerde opdrachtenregister vast: alleen-toevoegende
+optiereserveringen, acteur/sitegebonden hashes, maximaal 50 nieuwe opdrachten
+per dag en zeven dagen bewaartermijn. De integratietest onderbreekt de echte
+WordPress-databaseaanroep om gelijktijdige claims te controleren. Een transient
+of losse bestaancontrole voldoet niet. Onbekende resultaten blijven geblokkeerd;
+er is geen eeuwige exactly-once-belofte en geen automatisch herstel met een
+nieuwe sleutel. Zie het betatestrapport voor de daadwerkelijk uitgevoerde checks.
 
 ### Gelijktijdig bewerken
 
@@ -312,8 +366,11 @@ alle gewone postvelden worden beschouwd.
 
 Maak nieuwe inhoud eerst als concept. Controleer vóór de write invoer,
 termtoewijzing, media en rechten, en lees daarna de opgeslagen toestand terug.
-Bij gedeeltelijke opslag rapporteert de server het bestaande ID en een
-herstelstatus; de client maakt niet opnieuw hetzelfde evenement aan. Verwijderen
+Bij gedeeltelijke opslag bewaart de server het bekende ID en een
+herstelstatus. Adapter 0.7.3 stuurt bij fouten alleen de veilige fouttekst door,
+niet alle WP_Error-details. In deze beta vraagt de client daarom de eigen
+conceptenlijst op of laat die in WordPress controleren; hij maakt niet opnieuw
+hetzelfde evenement aan. Een gestructureerd herstelresultaat is een latere verbetering. Verwijderen
 van een gedeeltelijk aangemaakt concept mag alleen als ownership en actuele
 toestand dat veilig toelaten. Voor bestaande inhoud nooit blind een oudere
 snapshot terugschrijven over werk van een andere redacteur.
@@ -451,12 +508,11 @@ herstelscenario’s, versiecompatibiliteit en gebruikersdocumentatie. De gekozen
 client, OAuth-behoefte en oplossing voor betrouwbare writes bepalen de uiteindelijke
 inspanning. Na stap 1 en 2 is een concrete urenraming verantwoord.
 
-Voorlopige defaults voor het implementatievoorstel: optioneel, modelonafhankelijk,
-beperkt account, één site per verbinding, concepten eerst, bestaande templates,
-geen downloads of bulkacties. Nog te beslissen vóór bouwen: eerste ondersteunde
-client, lokaal versus remote pilot, definitief opdrachtenregister, ondersteunde
-versiecombinaties en het gewenste publicatiebeleid. Die keuzes blokkeren deze
-analyse niet en worden niet stil als gerealiseerde functionaliteit behandeld.
+De keuzes voor de beta zijn vastgelegd bovenaan en in ADR-114: Codex lokaal,
+HTTP op loopback/HTTPS elders, beperkte rol, bestaande templates, concepten
+eerst en een duurzaam opdrachtenregister. OAuth, updates, publiceren en
+multisite blijven aparte kwalificaties. De praktische beoordeling door de
+eigenaar is nog nodig voordat ondersteuning en publicatie kunnen volgen.
 
 ## Beoordeling van dit voorstel
 
@@ -470,13 +526,11 @@ succescriterium. Publicatie en recurrence zijn afzonderlijke gates. De testmatri
 bevat ook geweigerde acties, ongewenste exposure en gedeeltelijke writes; een
 geslaagde demonstratie met een administrator is onvoldoende bewijs.
 
-Dit betreft twee beoordelingsrondes van het ontwerp, geen onafhankelijke externe
-audit. Er is geen MCP-server geïnstalleerd, geen externe verbinding geconfigureerd
-en geen evenement aangemaakt. De voorgestelde clientcompatibiliteit en
-opslaggaranties zijn nog niet in een prototype getest.
+Dit betreft ontwerpbeoordeling, geen onafhankelijke externe audit. De
+implementatie en testbewijzen van 1.2.0-beta.1 worden afzonderlijk vastgelegd;
+de oorspronkelijke analyse van oktober leverde nog geen werkend prototype.
 
-Bij deze documentatieoplevering zijn bronverwijzingen, lokale documentlinks,
-roadmapconsistentie en de gewijzigde tekst gecontroleerd. Runtime-, integratie-
-en browsertests zijn niet opnieuw uitgevoerd: er zijn uitsluitend
-documentatiebestanden gewijzigd. Dit is geen nieuwe releasekwalificatie en
-verklaart de bestaande prestatietest op de hoofdbranch niet groen.
+De oorspronkelijke documentatieoplevering voerde geen runtime-tests uit.
+De actuele implementatie en testbewijzen staan in
+[QA-REPORT-1.2.0-beta.1.md](QA-REPORT-1.2.0-beta.1.md); dit document alleen
+verklaart geen releasegate groen.

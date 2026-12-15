@@ -55,7 +55,11 @@ final class PluginTest extends TestCase {
 		$callback();
 
 		self::assertTrue( HookRecorder::was_fired( 'wpse_loaded' ) );
-		self::assertCount( 8, HookRecorder::actions( 'init' ) );
+		self::assertCount( 10, HookRecorder::actions( 'init' ) );
+		self::assertIsCallable( HookRecorder::action( 'wp_abilities_api_init' ) );
+		self::assertIsCallable( HookRecorder::action( 'wp_ability_validate_input' ) );
+		self::assertIsCallable( HookRecorder::action( 'mcp_adapter_init' ) );
+		self::assertIsCallable( HookRecorder::action( 'wpse_ai_cleanup' ) );
 		self::assertIsCallable( HookRecorder::action( 'wpse_occurrence_index_migrate' ) );
 		self::assertIsCallable( HookRecorder::action( 'wpse_occurrence_generation_cleanup' ) );
 		self::assertIsCallable( HookRecorder::action( 'wpse_occurrence_projection_renewal' ) );
@@ -125,7 +129,7 @@ final class PluginTest extends TestCase {
 		self::assertIsCallable( $callback );
 		$callback();
 
-		self::assertCount( 10, HookRecorder::actions( 'init' ) );
+		self::assertCount( 12, HookRecorder::actions( 'init' ) );
 		self::assertCount( 3, HookRecorder::actions( 'query_vars' ) );
 		self::assertIsCallable( HookRecorder::action( 'wp' ) );
 		self::assertCount( 2, HookRecorder::actions( 'wp' ) );
@@ -138,7 +142,7 @@ final class PluginTest extends TestCase {
 		self::assertIsCallable( HookRecorder::action( 'aioseo_canonical_url' ) );
 
 		$init_callbacks = HookRecorder::actions( 'init' );
-		$init_callbacks[9]();
+		$init_callbacks[11]();
 		self::assertInstanceOf(
 			\MiMe\WPSimpleEvents\Seo\OccurrenceSitemapProvider::class,
 			WordPressState::sitemap_provider( 'occurrences' )

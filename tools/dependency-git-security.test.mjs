@@ -52,7 +52,7 @@ test( 'Git tree decoding rejects traversal and reserved entry names', async () =
 	try {
 		await git.init( { fs, dir } );
 		const blob = await git.writeBlob( { fs, dir, blob: Buffer.from( 'fixture' ) } );
-		for ( const name of [ '.', '..', '.git', '.GIT ', 'git~1', '.g\u200cit' ] ) {
+		for ( const name of [ '.', '..', '.git', '.GIT ', 'git~1', '.git::$INDEX_ALLOCATION', '.GiT. :stream', 'git~1:stream', '.g\u200cit' ] ) {
 			const object = Buffer.concat( [ Buffer.from( `100644 ${ name }\0` ), Buffer.from( blob, 'hex' ) ] );
 			const oid = await git.writeObject( { fs, dir, type: 'tree', format: 'content', object } );
 			await assert.rejects( git.readTree( { fs, dir, oid } ), /unsafe/i );
@@ -100,13 +100,13 @@ test( 'XML stop nodes reject unterminated tags without quadratic scanning', () =
 // The Playground parser is bundled separately; a clean npm audit does not test it.
 test( 'both embedded Playground tree parsers reject unsafe paths and retain normal entries', async () => {
 	const directory = dirname( require.resolve( '@wp-playground/storage/package.json' ) );
-	const esm = await import( pathToFileURL( join( directory, 'isomorphic-git-internals-DwkB8rfP.js' ) ) );
-	const cjs = require( join( directory, 'isomorphic-git-internals-oTG5Z0SU.cjs' ) );
+	const esm = await import( pathToFileURL( join( directory, 'isomorphic-git-internals-q9qu31T4.js' ) ) );
+	const cjs = require( join( directory, 'isomorphic-git-internals-6_zuUQYY.cjs' ) );
 	const rawTree = ( name ) => Buffer.concat( [ Buffer.from( `100644 ${ name }\0` ), Buffer.alloc( 20, 1 ) ] );
 	for ( const parser of [ esm.d, cjs.GitTree ] ) {
 		assert.equal( parser.from( rawTree( 'event.txt' ) ).entries()[ 0 ].path, 'event.txt' );
-		for ( const name of [ '.', '..', '.git', '.GIT ', 'git~1', '.g\u200cit', 'a/b', 'a\\b' ] ) {
-			assert.throws( () => parser.from( rawTree( name ) ), /unsafe/i );
+		for ( const name of [ '.', '..', '.git', '.GIT ', 'git~1', '.git::$INDEX_ALLOCATION', '.GiT. :stream', 'git~1:stream', '.g\u200cit', 'a/b', 'a\\b' ] ) {
+			assert.throws( () => parser.from( rawTree( name ) ), /unsafe|Invalid Git tree entry name/i );
 		}
 	}
 } );

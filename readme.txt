@@ -2,157 +2,168 @@
 Contributors: mimeonline
 Tags: events, calendar, event management, schedule, blocks
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.3
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create focused one-off and recurring events with calendars, blocks and optional Elementor or Divi 5 modules.
+Create an event calendar with Gutenberg, Elementor or Divi 5. Schedule recurring events or ask your AI assistant to draft a one-off event.
 
 == Description ==
 
-MiMe Simple Events and Calendar adds a native Events section to WordPress. It is designed for websites that need clear one-off and recurring event publishing without ticketing, interactive maps, visitor tracking or the overhead of a large event suite.
+**Publish an event once. Update it everywhere on your site.**
 
-Create the event once, then show it through the native archive, a list or grid, a responsive calendar, Gutenberg, Elementor, Divi 5 or a shortcode. The plugin follows the website's WordPress timezone and formatting settings and inherits theme typography and colors by default.
+If Friday’s concert moves from 8 to 9 pm, change the time once in WordPress. Your event page, calendar and listings all show the new time. Visitors can filter by category, check the venue and save the date to their own calendar.
 
-= Event publishing =
+Build your events page with **Gutenberg blocks, Elementor widgets or native Divi 5 modules**. MiMe follows your theme’s fonts and colors. The calendar is open source and runs on your WordPress site without a subscription, external calendar service or visitor tracking.
 
-* Create events in the familiar WordPress editor.
-* Add a start, optional end, all-day state, venue, address and external links.
-* Use separate event categories and tags without mixing them with blog posts.
-* Mark events as scheduled, postponed or cancelled independently of their WordPress publication status.
-* Keep each event's original timezone when the website timezone changes.
-* Use WordPress revisions and a safe Duplicate event action.
+= New in 2.0 — Turn an invitation into an event =
 
-= Recurring events =
+Connect a compatible AI assistant through the Model Context Protocol (MCP). Give it the details in your own words.
 
-* Repeat events daily, on selected weekdays, monthly, yearly or on selected dates.
-* End a repeating schedule on a date, after a fixed number of occurrences, or keep it open-ended within the plugin's safe projection window.
-* Review the exact impact before applying changes to the complete series or this and following occurrences.
-* Edit, move, postpone, cancel or restore only one occurrence without duplicating the complete event.
-* Convert a repeating series back to one deliberately selected event through a separate confirmation step.
-* Keep open-ended schedules lightweight through a bounded rolling public window that renews automatically.
+> “Draft an event for Friday Night Jazz at The Blue Room. It’s on the first Friday of next month at 8 pm. Leave the end time blank and send me the WordPress edit link.”
 
-= Display options =
+Open the draft in WordPress, check the details and publish it yourself. Your existing event template handles the layout.
 
-* Native single-event and event-archive pages for classic and block themes.
-* Responsive event list and grid with bounded card controls, modern optional category/tag filters and pagination.
-* Semantic checkbox filters with removable active choices, clear/restore actions, shareable URLs and a complete no-JavaScript fallback.
-* Month and list calendar views with optional category colors, event color choices, an accessible legend, an initial date and configurable toolbar groups.
-* An accessible upcoming-event fallback when JavaScript is unavailable or the calendar cannot load.
-* Three complete Gutenberg components, twelve dynamic individual event-field blocks, one Add to Calendar block and a single-event pattern.
-* Four complete shortcodes: `[wpse_events]`, `[wpse_calendar]`, `[wpse_event_details]` and `[wpse_add_to_calendar]`.
-* One-way local ICS download with optional Google and Outlook compose actions.
-* Event JSON-LD on eligible single-event pages, with an administrator opt-out.
+You can also let the assistant edit and publish its own one-off events. Try asking, “Move Friday Night Jazz to 9 pm. Keep everything else as it is.” If another editor has changed the event in the meantime, MiMe stops the update so the assistant can check the latest details.
 
-= Optional Elementor integration =
+**AI assistance is off by default.** Editing and publishing have separate settings. To connect an assistant, you need a single-site WordPress installation, the separate [WordPress MCP Adapter 0.7.3](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.3) and a compatible AI client. The calendar works without an AI account or adapter.
 
-Elementor 3.35 or newer adds Event List / Grid, Event Calendar, configurable Event Details and Add to Calendar widgets, together with twelve individual event-field widgets. Elementor is optional: the event editor, shortcodes, Gutenberg blocks and native templates work without it.
+= Change one date or the whole series =
 
-Individual widgets can select a published event on an ordinary Elementor page. In a dynamic event template they can use the current event context. Elementor Pro is only required when the site owner wants to use Elementor's Theme Builder; it is not required by this plugin.
+Set up a weekly class, a monthly market or a festival with a custom set of dates. Repeat daily, weekly, monthly or yearly. Choose an end date, a number of occurrences or an open-ended schedule.
 
-= Optional Divi 5 integration =
+Move one class to a different room, cancel a single date or change the start time for all future classes. Preview the affected dates before applying a change across the series. You can restore the original series details for an individual date.
 
-Divi 5.11.1 or newer adds the same three complete components, twelve individual event-field modules and an Add to Calendar module. They work on ordinary Divi pages with an explicitly selected public event and in Divi Theme Builder templates with the current event or exact recurring occurrence.
+= Give visitors the details they need =
 
-The integration uses Divi's native content, design, responsive and global-preset systems. Divi remains optional and no Divi theme code, licence data or updater credentials are included in this plugin.
+* Show a month calendar, a list of upcoming events or a grid of event cards.
+* Let visitors filter by category or tag and share a link to their selection.
+* Highlight a category or a single event with its own color.
+* Add a venue, address, directions link or a link to your registration page.
+* Publish timed, all-day and multi-day events. Leave an unknown end time blank.
+* Mark a date as postponed or cancelled so visitors can still find the announcement.
+* Offer an ICS download and optional Google Calendar and Outlook links.
+* Give search engines Event structured data on eligible event pages. You can turn it off under Events > Settings.
 
-= Privacy by design =
+= Use the editor you already know =
 
-The plugin does not create visitor cookies, collect analytics or telemetry, load remote scripts, or send information to MiMe or another external service. Calendar requests stay on the same WordPress website.
+Start with **Event Calendar**, **Event List / Grid**, **Event Details** or **Add to Calendar**. To design your own event page, place individual fields such as the date, venue and featured image exactly where you want them.
 
-Event content entered by site editors—including dates, venues, addresses and links—is stored in the website's own WordPress database. Published event information can be visible in page HTML, Event JSON-LD, the WordPress REST API and the plugin's bounded calendar feed. Do not publish private information as event content. Draft, private and password-protected event details are excluded from public plugin collections; protected event metadata is also removed from public core REST responses while the WordPress password is still required.
+* **Gutenberg** includes the four main blocks, twelve individual event fields and a single-event pattern.
+* **Elementor 3.35+** includes matching widgets. Use Elementor Free on regular pages or Elementor Pro for Theme Builder templates.
+* **Divi 5.11.1+** includes sixteen native modules. Select a published event on a page or use the current event in a Theme Builder template.
+* **Shortcodes** work in any editor that supports them. Use `[wpse_calendar]`, `[wpse_events]`, `[wpse_event_details]` or `[wpse_add_to_calendar]`.
 
-Recurring schedules remain canonical protected WordPress metadata. A local rebuildable occurrence index stores only the bounded dates, status, stable identity and parent event relationship needed for chronological queries. It contains no event body, password, taxonomy copy, visitor data or remote identifier.
+= Privacy and your data =
 
-External location and event links are contacted only when a visitor chooses them. They open in an isolated new tab without passing a referrer. The destination website has its own privacy practices.
+MiMe stores your events in your WordPress database. The plugin does not create visitor cookies, collect analytics or telemetry, load remote scripts or send requests to an AI provider. Your site serves the calendar and its event data. Visitors without JavaScript can still browse upcoming events.
 
-Deactivation never deletes event data. Plugin deletion also preserves events and settings by default. An administrator can explicitly opt into permanent cleanup under Events > Settings; shared media remains untouched.
+Published details can appear on event pages, in search engine markup, in calendar downloads and through public WordPress APIs. MiMe excludes drafts, private events and password-protected events from its public calendars and lists.
+
+If you connect an AI client, it may send selected public events and the connected account’s own drafts to its provider. Review that provider’s privacy terms before connecting. Visitors who follow directions, registration or external calendar links are subject to the destination’s privacy policy.
 
 The complete source, build instructions and security policy are available at https://github.com/MilanMiMeOnline/WP-Simple-Events.
 
-New users can follow the task-based guide at https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/USER-GUIDE.md.
-
 == Installation ==
 
-1. Install the plugin from Plugins > Add New, or upload an official release zip through Plugins > Add New > Upload Plugin.
-2. Activate the plugin.
-3. Check the website timezone, date format and time format under Settings > General.
-4. Go to Events > Add New, enter a valid start and publish the first event.
-5. Add the Event Calendar or Event List / Grid block to a page. You can instead use `[wpse_calendar]`, `[wpse_events]`, Elementor or Divi 5.
-6. Preview the event and events page as a logged-out visitor, including on a narrow screen.
+1. Go to **Plugins > Add New**, search for **MiMe Simple Events and Calendar**, then install and activate it. If you have a ZIP file, choose **Upload Plugin** instead.
+2. Check your timezone and date and time formats under **Settings > General**.
+3. Go to **Events > Add New**. Give your event a title. Under **Event details**, enter the start date. Add a start time or choose **All-day event**.
+4. Preview the event, then publish it.
+5. Add an **Event Calendar** or **Event List / Grid** block to a page. Publish the page and open it as a visitor.
 
-The native archive is available at `/events/` by default. The complete first-event guide is at https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/GETTING-STARTED.md.
+WordPress also lists your events at `/events/` by default. See the [first event walkthrough](https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/GETTING-STARTED.md) or the [user guide](https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/USER-GUIDE.md).
 
 == Frequently Asked Questions ==
 
-= How do recurring-event edits work? =
+= Do I need a subscription, an AI account or a page builder? =
 
-Save the event with valid dates first. Choose the intended scope before changing it: Edit one occurrence, This and following, or Complete series. Broad changes show an impact preview before they can be applied. Individual occurrence changes remain sparse and reversible, so choosing Use series value restores inheritance instead of copying content.
+No. You can create events, manage recurring dates and display your calendar with WordPress alone. Optional third-party products and AI providers may have their own fees.
 
-= Where should I start if I am new to the plugin? =
+= What changes when I update to 2.0? =
 
-Use the Getting started guide to check timezone settings, publish the first event and create an events page: https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/GETTING-STARTED.md. The user guide then links recurrence, display, builder, troubleshooting, privacy and update tasks.
+Your existing events, recurring schedules, settings and templates stay in place. You can keep publishing as usual. AI assistance stays off when you upgrade from 1.x.
 
-= Does it include maps, geocoding or ticket sales? =
+= How do I connect an AI assistant? =
 
-No. You can store an address and an HTTP or HTTPS location link, but the plugin does not load an interactive map, call a geocoding service or sell tickets.
+On a single WordPress site, install and activate WordPress MCP Adapter 0.7.3. Go to **Events > Settings > AI assistance via MCP**, select **Enable AI draft assistance** and save. Copy the connection address shown there.
 
-= Is Elementor required? =
+Under **Users**, create a separate account with the **MiMe AI draft assistant** role. Generate an Application Password for that account. Use the connection address and those credentials in a compatible MCP client over HTTPS. Never use an administrator account or paste a password into a chat.
 
-No. Elementor is an optional integration. Native templates, Gutenberg blocks and shortcodes provide the complete core experience.
+= Can I review every draft before it goes live? =
 
-= Can Elementor Free use the event widgets? =
+Yes. Use the **MiMe AI draft assistant** role and leave **Allow publishing** off. You can turn on **Allow editing** to let the assistant revise its own one-off drafts while you keep the final publishing step in WordPress.
 
-Yes. The widgets can be placed on ordinary Elementor Free pages and can select a published event. Elementor Pro is only needed for Elementor's own Theme Builder functionality.
+= What happens if I allow publishing? =
 
-= Does it work with Divi 5? =
+The connected account needs the **MiMe AI event publisher** role and **Allow publishing**. When your AI client confirms publication, the event goes live immediately. WordPress shows no second approval screen. To change an already published event, the account also needs **Allow editing**.
 
-Yes. Divi 5.11.1 or newer provides sixteen native MiMe event modules, including Event List / Grid, Event Calendar, Event Details, Add to Calendar and twelve individual event fields. Divi Theme Builder is part of Divi itself; the plugin never creates or changes Theme Builder assignments automatically.
+The publisher role also grants publishing rights outside MCP. To disconnect, turn off draft assistance, revoke the Application Password under **Users** and review the account’s role.
 
-= How does Add to Calendar affect privacy? =
+= Can the assistant change any event on my site? =
 
-The default ICS download is generated by your own WordPress website. Google and Outlook are optional template-author choices; the plugin does not contact them. When a visitor follows one of those links, the public event snapshot is sent to that provider in an isolated new tab. Imported events are snapshots and do not synchronize with later website changes.
+No. It can only edit or publish its own one-off events. Manage recurring schedules, other authors’ events and page layouts in WordPress. The assistant cannot delete events or upload files.
 
-= Which timezone and time format are used? =
+= Can I move one date in a recurring series? =
 
-New events capture the timezone configured under WordPress Settings > General. Existing events keep their saved timezone if that website setting changes. Public times follow the WordPress time-format setting. Events > Settings can optionally show the captured timezone and applicable UTC offset.
+Yes. Choose **Edit one occurrence**. To undo an exception, choose **Use series value**. For a wider change, choose **This and following** or **Complete series** and review the dates before saving.
 
-= Can I color event categories or individual events? =
+= What if I don’t know when an event ends? =
 
-Yes. An event category can have one optional color. An event can use its own color, an explicitly chosen assigned category, an unambiguous assigned category automatically, or the component's existing fallback. If several assigned categories have different colors, the plugin never chooses one by incidental term order. Text, times, statuses and category names remain visible so color is not the only source of meaning.
+Leave the end date and time blank. A timed event stays in upcoming listings through the end of its local day. MiMe leaves the end time out of the event details and search engine markup.
 
-= How do I remove or reset visitor filters? =
+= Will changing my site timezone move existing events? =
 
-Visitors can remove an active category or tag choice individually, use Clear all, or use Restore defaults when the component has configured initial choices. Each list or calendar keeps its own shareable filter state and still works as a normal form without JavaScript.
+No. Each event keeps the timezone saved with it. New events use the timezone under **Settings > General**. You can show the event timezone and UTC offset under **Events > Settings**.
+
+= Do visitors get updates after saving an event to their calendar? =
+
+No. Downloads and Google Calendar or Outlook links give visitors a copy of the event at that moment. Later changes appear on your website. Visitors need to update their own calendar separately.
+
+= Can I sell tickets or show a map? =
+
+You can link to a ticketing service, registration form or map. MiMe does not process payments, manage attendees or load interactive maps.
+
+= Can I choose which color an event uses? =
+
+Yes. Set a color on the event or choose one of its categories. If several categories have different colors and you haven’t chosen one, the calendar uses its default color.
+
+= How can visitors reset filters? =
+
+Remove one category or tag at a time, choose **Clear all** or use **Restore defaults** to return to the initial selection. Filters also work without JavaScript.
 
 = Why is the header or footer missing on an event page? =
 
-The native plugin fallback retains the active theme header and footer. Check whether an Elementor or Divi Theme Builder condition or a theme event-template override deliberately replaces it. The builder guide includes a focused checklist: https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/BUILDERS-AND-TEMPLATES.md.
+Check whether a theme template or an Elementor or Divi Theme Builder rule replaces the event page. See [Builders and templates](https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/BUILDERS-AND-TEMPLATES.md).
 
-= What happens to data when the plugin is removed? =
+= What happens if I remove the plugin? =
 
-Nothing is deleted on deactivation. Deleting the plugin also keeps events, event categories, event tags and settings unless an administrator first enables the clearly warned Delete plugin data option. Uploaded media is never deleted by that cleanup.
+Deactivation keeps your events. Deleting the plugin keeps events, categories, tags and display settings unless you first enable **Delete plugin data** under **Events > Settings**. Uploaded media stays in your library.
 
-= Does the plugin track visitors or contact external services? =
+Uninstall always removes the AI settings, roles and request records. Revoke the connected account’s Application Password separately.
 
-No. There is no telemetry, analytics, advertising, remote asset loading or MiMe service connection. The calendar reads its public data from the same WordPress installation. A visitor can still choose an external location or event link, after which the destination's own policies apply.
+= Where can I get help or report an issue? =
 
-= Where can I report a bug or security issue? =
-
-Ordinary bugs can be reported at https://github.com/MilanMiMeOnline/WP-Simple-Events/issues. Do not publish vulnerability details, secrets or personal data in an issue; follow the private process in the repository's SECURITY.md file.
+See the [troubleshooting guide](https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/docs/TROUBLESHOOTING.md) or [report a bug](https://github.com/MilanMiMeOnline/WP-Simple-Events/issues). For security issues, follow the [private reporting instructions](https://github.com/MilanMiMeOnline/WP-Simple-Events/blob/main/SECURITY.md). Keep passwords and personal details out of public reports.
 
 == Screenshots ==
 
-1. The native Events overview with event dates, location, categories and status filters.
-2. The Event details panel in the familiar WordPress editor.
-3. The responsive public month calendar and event list.
-4. A single event with date, venue, location link, external action, categories and tags.
-5. Event archive, display, timezone and data-retention settings.
-6. Calendar and event-list configuration inside the Elementor editor.
+1. Check dates, locations and categories at a glance in the WordPress Events list.
+2. Set the date, time and venue in the Event details panel.
+3. Browse the month calendar and upcoming events list.
+4. Check the date, get directions and follow the event link on a single event page.
+5. Choose how events appear and what to keep when you remove the plugin.
+6. Build a calendar or event list in Elementor.
 
 == Changelog ==
+
+= 2.0.0 =
+* Turn an invitation into a WordPress draft with a compatible AI assistant using MCP.
+* Allow the assistant to edit or publish its own one-off events. Choose each permission separately under Events > Settings.
+* Keep the final review in WordPress with the draft assistant role. Publishing requires a separate role and confirmation from your AI client.
+* See the selected calendar view more clearly in high-contrast mode.
 
 = 1.1.3 =
 * Improve calendar accessibility, rendering and timezone handling with updated bundled calendar libraries. Existing events and settings are preserved.
@@ -262,3 +273,8 @@ Ordinary bugs can be reported at https://github.com/MilanMiMeOnline/WP-Simple-Ev
 * Establish the initial pre-approval distribution identity while preserving all event storage and content identifiers.
 * Open location and external event actions safely in a new tab.
 * Expose Edit with Elementor for individual Events on compatible Elementor installations.
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+You can now draft, edit and publish one-off events with a connected AI assistant. AI is off by default. Your events, recurring schedules and templates stay in place. No setup is needed to keep using your calendar.

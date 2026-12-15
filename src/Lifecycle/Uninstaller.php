@@ -74,6 +74,12 @@ final class Uninstaller {
 	 */
 	private function clean_current_site_if_enabled(): void {
 		ScheduledMaintenance::clear();
+		( new \MiMe\WPSimpleEvents\Abilities\AiRequestStore() )->cleanup( true );
+		delete_option( \MiMe\WPSimpleEvents\Abilities\AiAccess::OPTION );
+		delete_option( \MiMe\WPSimpleEvents\Abilities\AiAccess::EDIT );
+		delete_option( \MiMe\WPSimpleEvents\Abilities\AiAccess::LIVE );
+		remove_role( \MiMe\WPSimpleEvents\Abilities\AiAccess::ROLE );
+		remove_role( \MiMe\WPSimpleEvents\Abilities\AiAccess::PUBLISHER );
 
 		if ( ! $this->settings->delete_data() ) {
 			return;

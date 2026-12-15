@@ -213,6 +213,8 @@ test( 'retains structure and focus indicators in forced-colors mode', async ( {
 
 	expect( focus.outlineStyle ).not.toBe( 'none' );
 	expect( focus.outlineWidth ).toBeGreaterThanOrEqual( 2 );
+	const selected = calendar.getByRole( 'tab', { selected: true } );
+	await expect( selected ).toHaveCSS( 'text-decoration-line', 'underline' );
 	const swatch = calendar.locator( '.wpse-event-category-swatch' );
 
 	await expect( swatch ).toHaveCount( 1 );
@@ -315,4 +317,51 @@ test( 'has no automated WCAG A/AA violations in native and recurrence event cont
 			} );
 		}, eventId );
 	}
+} );
+
+test( 'AI assistance defaults off and explains setup without the optional adapter', async ( { page } ) => {
+	await login( page );
+	await page.goto( '/wp-admin/edit.php?post_type=wpse_event&page=wpse-settings', { waitUntil: 'domcontentloaded' } );
+	const field = page.getByRole( 'checkbox', { name: 'Enable AI draft assistance' } );
+	const editing = page.getByRole( 'checkbox', { name: 'Allow editing' } );
+	const publishing = page.getByRole( 'checkbox', { name: 'Allow publishing' } );
+	await expect( field ).not.toBeChecked();
+	await expect( editing ).not.toBeChecked();
+	await expect( publishing ).not.toBeChecked();
+	await editing.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( editing ).toBeChecked();
+	await expect( page.getByText( 'To connect an AI assistant, install and activate the official WordPress MCP Adapter 0.7.3 plugin.', { exact: false } ) ).toBeVisible();
+	await expect( page.getByText( 'Turning off draft assistance blocks all MiMe AI actions. To disconnect the account, revoke its Application Password under Users and review its WordPress role.', { exact: false } ) ).toBeVisible();
+	await expect( field ).toHaveAccessibleDescription( /Leave publishing off to review each draft in WordPress/ );
+	await expect( editing ).toHaveAccessibleDescription( /also needs publishing access/ );
+	await expect( publishing ).toHaveAccessibleDescription( /goes live immediately.*no further approval screen.*publish outside MCP/ );
+	await field.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( field ).toBeChecked();
+	await page.getByRole( 'button', { name: 'Save Changes' } ).focus();
+	await Promise.all( [
+		page.waitForResponse( ( response ) => response.url().endsWith( '/wp-admin/options.php' ) && response.request().method() === 'POST' ),
+		page.keyboard.press( 'Enter' ),
+	] );
+	await page.waitForURL( /settings-updated=true/, { waitUntil: 'domcontentloaded' } );
+	await expect( field ).toBeChecked();
+	await expect( editing ).toBeChecked();
+	await expect( publishing ).not.toBeChecked();
+	await editing.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( editing ).not.toBeChecked();
+	await field.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( field ).not.toBeChecked();
+	await page.getByRole( 'button', { name: 'Save Changes' } ).focus();
+	await Promise.all( [
+		page.waitForResponse( ( response ) => response.url().endsWith( '/wp-admin/options.php' ) && response.request().method() === 'POST' ),
+		page.keyboard.press( 'Enter' ),
+	] );
+	await page.waitForURL( /settings-updated=true/, { waitUntil: 'domcontentloaded' } );
+	await page.reload( { waitUntil: 'domcontentloaded' } );
+	await expect( field ).not.toBeChecked();
+	const absent = await page.request.get( '/wp-json/wpse-mcp/v1/events' );
+	expect( absent.status() ).toBe( 404 );
 } );

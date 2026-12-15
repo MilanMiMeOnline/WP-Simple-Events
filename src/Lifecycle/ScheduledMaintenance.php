@@ -21,6 +21,7 @@ final class ScheduledMaintenance {
 	 * Clear current-site jobs and their disposable continuation cursor.
 	 */
 	public static function clear(): void {
+		wp_clear_scheduled_hook( \MiMe\WPSimpleEvents\Abilities\AiRequestStore::HOOK );
 		wp_clear_scheduled_hook( OccurrenceIndexMigrationController::HOOK );
 		wp_clear_scheduled_hook( OccurrenceGenerationCleanupController::HOOK );
 		wp_clear_scheduled_hook( OccurrenceProjectionRenewalController::HOOK );

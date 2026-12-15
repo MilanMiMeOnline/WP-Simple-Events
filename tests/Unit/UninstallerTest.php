@@ -45,6 +45,12 @@ final class UninstallerTest extends TestCase {
 		WordPressState::schedule_hook( OccurrenceProjectionRenewalController::HOOK, time() + 30 );
 		WordPressState::set_option( OccurrenceProjectionRenewalController::OFFSET_OPTION, 3 );
 		WordPressState::set_option( 'wpse_archive_slug', 'retained-events' );
+		WordPressState::set_option( 'wpse_ai_enabled', true );
+		WordPressState::add_role( 'wpse_ai_assistant' );
+		WordPressState::add_role( 'wpse_ai_publisher' );
+		WordPressState::set_option( 'wpse_ai_edit', true );
+		WordPressState::set_option( 'wpse_ai_live', true );
+		WordPressState::schedule_hook( 'wpse_ai_cleanup', time() + 30 );
 		WordPressState::add_post(
 			new WP_Post(
 				array(
@@ -63,6 +69,12 @@ final class UninstallerTest extends TestCase {
 		self::assertSame( 0, WordPressState::scheduled_count( OccurrenceProjectionRenewalController::HOOK ) );
 		self::assertFalse( WordPressState::has_option( OccurrenceProjectionRenewalController::OFFSET_OPTION ) );
 		self::assertSame( 'retained-events', WordPressState::option( 'wpse_archive_slug' ) );
+		self::assertFalse( WordPressState::has_option( 'wpse_ai_enabled' ) );
+		self::assertNull( WordPressState::role( 'wpse_ai_assistant' ) );
+		self::assertNull( WordPressState::role( 'wpse_ai_publisher' ) );
+		self::assertFalse( WordPressState::has_option( 'wpse_ai_edit' ) );
+		self::assertFalse( WordPressState::has_option( 'wpse_ai_live' ) );
+		self::assertSame( 0, WordPressState::scheduled_count( 'wpse_ai_cleanup' ) );
 	}
 
 	/**

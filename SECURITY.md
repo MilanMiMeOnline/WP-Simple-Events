@@ -36,3 +36,18 @@ High or critical dependency findings block a release unless a documented review 
 ## Scope notes
 
 The plugin does not operate a hosted service and does not receive site or visitor data. Reports about WordPress core, Elementor, WooCommerce, FullCalendar or hosting infrastructure should be sent to the responsible project unless the issue is caused by this plugin's integration code.
+
+## Optional AI connection (2.0.0)
+
+AI actions are off by default and require a separately installed qualified
+WordPress MCP Adapter and a limited account. Selected public events and that
+account's own drafts can be transmitted through the chosen AI client to its
+provider. MiMe does not run that provider or make outbound model calls.
+Live changes require the publisher role, the publishing switch and explicit
+client confirmation. An AI client may assert confirmation itself. Use the
+draft role and publish manually if independent approval is important.
+Test with sample events first. Use HTTPS outside loopback and never connect
+an administrator account. Disabling MiMe actions does not revoke Application Passwords or
+block native WordPress access granted to the account. Revoke the credential
+separately under Users. See [the test guide](docs/AI-MCP-TESTING.md) and
+[permission matrix](docs/SECURITY-PERMISSION-MATRIX.md) for the exact boundary.

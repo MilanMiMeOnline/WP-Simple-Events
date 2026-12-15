@@ -2,7 +2,7 @@
 
 **Baseline:** 0.9.0 RC3
 
-**Reviewed:** 1 September 2026
+**Reviewed:** 15 December 2026 (2.0.0)
 
 This matrix defines the authorization, integrity, visibility and bounding rules
 for the frozen 1.x surface. A route described as public is intentionally readable
@@ -47,6 +47,7 @@ event bodies, passwords, visitor records, copied taxonomies or remote IDs.
 
 `$wpdb` is permitted only in:
 
+- `AiAtomicOptionClaim.php` for prepared insert-only option reservations (ADR-114);
 - `OccurrenceTable.php` for schema lifecycle;
 - `WordPressOccurrenceProjectionStore.php` for derived-row replacement/removal;
 - `WordPressOccurrenceGenerationCleaner.php` for bounded stale-generation cleanup;
@@ -56,3 +57,32 @@ event bodies, passwords, visitor records, copied taxonomies or remote IDs.
 Any new direct database file, public route, remote request, visitor-storage
 primitive or privileged surface requires a decision record, threat review and a
 failing security-contract test before implementation.
+
+## Optional authenticated AI connection (2.0.0)
+
+The integration is single-site only and disabled by default. The separate official
+MCP Adapter 0.7.3 exposes `/wpse-mcp/v1/events` only after opt-in. The adapter
+owns protocol sessions; MiMe has no payload logging or observability handler.
+Transport and every ability execution require a signed-in account with
+`wpse_use_ai` and `edit_wpse_events`. Create also requires
+`wpse_create_ai_drafts`; term/media checks and native REST permissions still apply.
+Browser settings retain the existing Settings API nonce and `manage_options`.
+
+| Action | Object/operation boundary | Bounds |
+| --- | --- | --- |
+| get-context | Non-secret current-site/timezone/capability context | Fixed fields |
+| search-events / get-event | Public password-free events OR editable own drafts; never private/password/other drafts | 20 items/page, 100 pages, bounded allowlisted plain text; no hidden totals or builder data |
+| list-terms | Existing event category/tag IDs and names; term assignment capability | Same pagination limits; no relationship counts |
+| update-event | Editing switch, create privilege, edit_post and own one-off event. Public edits also require all publishing checks. | Partial fields, no raw meta. Version, editor lock and per-event claim. Shared daily quota. |
+| publish-event | Live switch, MiMe AI event publisher role, native publish and edit-published capabilities, own editable one-off draft. | Explicit confirm_live, version, no content fields. Shared daily quota. |
+| create-draft | One new one-off draft owned by caller; native REST persistence, no status/author override | 32 KB payload; strict field schemas; 50 new requests/site/UTC-day; seven-day actor/site-bound replay records |
+
+`meta.public`, `meta.show_in_rest` and `meta.mcp.public` are false. Generic ability
+REST and default-server execution cannot bypass dedicated exposure. Read output
+is untrusted content, not model instructions. MCP annotations are not permissions.
+Uncertain writes are reserved and never automatically re-created. Replay checks
+current rights and re-reads the event. Disabling immediately blocks MiMe actions;
+Application Passwords and the account must be revoked separately. The account
+can still use native WordPress interfaces within its role; no endpoint-scoped
+credential guarantee is claimed. Confirmation is asserted by the client. A separate human review requires leaving publishing disabled. Operational records, settings and both AI roles are removed
+on uninstall even when event content is retained. See ADR-114, ADR-116 and the test guide.

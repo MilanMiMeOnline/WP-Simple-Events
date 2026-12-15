@@ -1,9 +1,9 @@
 # Product roadmap
 
 **Status:** active planning contract
-**Last reviewed:** 19 November 2026 (1.1.3 publication)
-**Current public release:** 1.1.3
-**Active phase:** 1.1 released; maintain the stable surface and scope the optional AI/MCP pilot separately
+**Last reviewed:** 15 December 2026 (2.0.0)
+**Release target:** 2.0.0
+**Active phase:** 2.0.0 release qualification
 
 This roadmap translates real-world feedback and exploratory testing into ordered,
 reviewable work. The normative behaviour of the current plugin remains defined in
@@ -25,6 +25,18 @@ Work proceeds in this order:
 Interactive maps, geocoding, ticketing and attendee management remain outside the
 roadmap. The plugin continues to favor a small, native WordPress core over a broad
 event-management suite.
+
+## 2.0.0 — Optional event management with MCP
+
+The owner tested draft creation and subsequent manual publication. ADR-116
+extends the pilot with confirmed publication and editing of the connection's
+own one-off events. The original draft role cannot publish. This completes the planned
+feature sequence. Recurring edits, bulk writes
+and builder generation remain outside this release.
+
+See the [test guide](AI-MCP-TESTING.md) and [beta report](QA-REPORT-2.0.0-beta.1.md).
+Publication was authorized on 15 December 2026. See the
+[release report](QA-REPORT-2.0.0.md) for qualification and distribution status.
 
 ## Maintenance release — 1.1.3 (released 19 November 2026)
 
@@ -1378,12 +1390,9 @@ qualified production files. See the
    7.1.2 is qualified against the frozen saved-content, CSS, accessibility, editor
    and browser contracts. Owner acceptance and final checks are recorded in the
    [1.1.0 qualification report](QA-REPORT-1.1.0.md).
-3. **AI/MCP event management, after FullCalendar qualification:** follow the
-   [functional and technical analysis](AI-MCP-INTEGRATION-ANALYSIS.md). Start
-   with an optional, authenticated pilot for bounded event reads and one-off
-   drafts. Publication, changes to live events and recurrence require separate
-   gates. No release number is assigned yet. ADR-101 records the priority of
-   FullCalendar 7 over this extension; security and blocker fixes remain urgent.
+3. **2.0 — AI/MCP event management** extends the original
+   [analysis](AI-MCP-INTEGRATION-ANALYSIS.md) and draft pilot with separate
+   editing and publishing permissions under ADR-116.
 
 ADR-104 replaces the earlier provisional 1.2 calendar target. There is no fixed
 release date: each update requires a tested candidate and change summary, time

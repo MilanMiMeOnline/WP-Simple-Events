@@ -2,6 +2,28 @@
 
 All notable changes to MiMe Simple Events and Calendar are documented here.
 
+## [2.0.0] - 2026-12-15
+
+### Added
+
+- Optional AI assistance through MCP. A connected client can find public
+  events, look up categories and tags, and create one-off drafts. Retrying
+  the same request with the same key returns the saved event. AI assistance
+  is off by default.
+- Separate editing and publishing permissions for the connected account’s
+  own one-off events. A version check protects newer edits. Publishing and
+  live changes require the publisher role and confirmation from the client.
+  The draft assistant role cannot publish.
+- Dedicated limited account role, private ability exposure and explicit setup
+  guidance for a separately installed MCP Adapter 0.7.3 and local Codex testing.
+
+### Changed
+
+- Keep the selected calendar view legible in forced-colors mode.
+- Reject incorrectly typed AI inputs before WordPress converts their values.
+- Update local WordPress tests to 7.2 while retaining the 6.9 minimum.
+- Secure development dependencies and restrict the local AI demo to loopback.
+
 ## [1.1.3] - 2026-11-19
 
 ### Changed
