@@ -1,7 +1,7 @@
 # MiMe Simple Events and Calendar — product specification
 
 **Status:** normative product and technical contract
-**Last reviewed:** 15 December 2026 (2.0.0)
+**Last reviewed:** 25 December 2026 (2.0.1)
 **Current stability phase:** 2.0.0 with the existing 1.x data contract
 **Current release:** 2.0.0, published on 15 December 2026. See the [release report](QA-REPORT-2.0.0.md).
 **Maintainer:** MiMe
@@ -610,7 +610,9 @@ specification, tests and release are complete.
 ## 22. Optional AI event management (2.0.0)
 
 ADR-116 extends the ADR-114 draft pilot. The dedicated WordPress MCP Adapter
-0.7.3 server is single-site only and off by default. It exposes get-context,
+server is single-site only and off by default. MiMe 2.0.0 supports 0.7.3.
+MiMe 2.0.1 accepts exactly 0.7.3 and 0.7.4 (ADR-118). An unknown
+adapter leaves the endpoint unavailable. The qualified server exposes get-context,
 search-events, get-event, list-terms, create-draft, update-event and publish-event.
 Private, protected and other authors' unpublished events stay hidden. The client
 may send selected event data to its provider. MiMe makes no AI calls.

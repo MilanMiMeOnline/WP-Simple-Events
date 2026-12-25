@@ -77,13 +77,14 @@ jobs:
       - run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
 
   mcp:
-    name: MCP event management / WordPress ${{ matrix.wordpress }}
+    name: MCP ${{ matrix.adapter }} / WordPress ${{ matrix.wordpress }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         wordpress: ['6.9', '7.2']
+        adapter: ['0.7.3', '0.7.4']
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
@@ -101,6 +102,7 @@ jobs:
         env:
           WPSE_MCP_CORE: WordPress/WordPress#${{ matrix.wordpress }}
           WPSE_MCP_RUNTIME: docker
+          WPSE_MCP_ADAPTER_VERSION: ${{ matrix.adapter }}
 
   performance:
     name: Bounded performance budgets

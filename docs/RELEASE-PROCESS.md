@@ -74,3 +74,21 @@ ZIP is not publication approval.
 3. Keep test counts, CI job lists, commit hashes, checksums and other qualification evidence in the matching QA report, not in the public GitHub release description.
 4. Link to the tagged `CHANGELOG.md` for the complete technical record.
 5. Re-read the rendered GitHub release before publishing and confirm that no template instruction or placeholder remains.
+
+## Adapter review
+
+The weekly maintenance check compares the [official releases](https://github.com/WordPress/mcp-adapter/releases),
+advisories and protocol changes with the published and development versions.
+Record the qualified WordPress and adapter pairs in the QA report. A newly
+published adapter is a review trigger, never an automatic runtime opt-in.
+
+1. Check WordPress Abilities API, authentication, callback errors and protocol
+   negotiation. Verify the official adapter ZIP digest independently.
+2. Update the exact versions in AiAbilities, tools/mcp-adapter.json and the
+   CI matrix together. Retain the previous safe version for upgrades.
+3. Exercise both supported WordPress versions with every adapter in Docker.
+   Verify the settings and an upgrade from the previous adapter. Confirm that
+   missing and unknown versions disable only the connection.
+4. Recheck tool discovery, draft and live roles, privacy, edit conflicts,
+   replay, revocation and uninstall. Update setup guidance and release notes.
+   If a version is unsafe, document the decision before withdrawing it.

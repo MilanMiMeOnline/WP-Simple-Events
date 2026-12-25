@@ -114,7 +114,10 @@ HTTP MCP initialization/discovery/tools, privacy, schema, native save, editing, 
 and interleaved atomic claims, interrupted saves, revocation, cleanup and
 retained-content uninstall. The adapter version and checksum are pinned in
 `tools/mcp-adapter.json`; it is not bundled. `WPSE_MCP_CORE` selects 6.9 or
-7.2; `WPSE_MCP_ADAPTER_ZIP` can reuse an already verified local archive.
+7.2. Set `WPSE_MCP_ADAPTER_VERSION` to `0.7.3` or `0.7.4` (default).
+`WPSE_MCP_ADAPTER_ZIP` can reuse an archive matching the selected digest.
+Run all four combinations. Verify that unsupported versions leave the endpoint
+unavailable. For a new release, follow the [adapter review](docs/RELEASE-PROCESS.md#adapter-review).
 The fixture has a random private token and only runs in a local environment.
 For the local owner demo, the runner uses the existing pinned Playground CLI
 with one worker and waits for its completed blueprint Ready message before HTTP.

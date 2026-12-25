@@ -37,7 +37,11 @@ High or critical dependency findings block a release unless a documented review 
 
 The plugin does not operate a hosted service and does not receive site or visitor data. Reports about WordPress core, Elementor, WooCommerce, FullCalendar or hosting infrastructure should be sent to the responsible project unless the issue is caused by this plugin's integration code.
 
-## Optional AI connection (2.0.0)
+## Optional AI connection (2.x)
+
+MiMe 2.0.0 requires WordPress MCP Adapter 0.7.3. MiMe 2.0.1 supports
+0.7.3 and 0.7.4. Update MiMe first. Prefer 0.7.4 to limit callback error details
+sent to the client. Unsupported versions leave the MiMe server unavailable.
 
 AI actions are off by default and require a separately installed qualified
 WordPress MCP Adapter and a limited account. Selected public events and that

@@ -57,12 +57,18 @@ final class AiSettings {
 		}
 		echo '<p>' . esc_html__( 'To get started, select Enable AI draft assistance and save your changes. Under Users, create a separate account with the MiMe AI draft assistant role. Use its Application Password to connect your AI client. Never use an administrator account.', 'mime-simple-events-calendar' ) . '</p>';
 		echo '<p>' . esc_html__( 'Your AI client may share event details and draft text with its provider. Turning off draft assistance blocks all MiMe AI actions. To disconnect the account, revoke its Application Password under Users and review its WordPress role.', 'mime-simple-events-calendar' ) . '</p>';
-		echo '<p>' . esc_html(
-			AiAbilities::adapter_available()
-			? __( 'WordPress MCP Adapter 0.7.3 is active.', 'mime-simple-events-calendar' )
-			: __( 'To connect an AI assistant, install and activate the official WordPress MCP Adapter 0.7.3 plugin. Your calendar works without it.', 'mime-simple-events-calendar' )
-		) . '</p>';
-		if ( AiAccess::enabled() && AiAbilities::adapter_available() ) {
+		if ( ! AiAbilities::adapter_available() ) {
+			$message = defined( 'WP_MCP_VERSION' )
+				? __( 'This WordPress MCP Adapter version is not supported. Check for a MiMe update. AI assistance is unavailable, but your calendar still works.', 'mime-simple-events-calendar' )
+				: __( 'To connect an AI assistant, install and activate the official WordPress MCP Adapter plugin. Your calendar works without it.', 'mime-simple-events-calendar' );
+			echo '<p>' . esc_html( $message ) . '</p>';
+			/* translators: %s: comma-separated list of supported adapter versions. */
+			echo '<p>' . esc_html( sprintf( __( 'Supported versions: %s.', 'mime-simple-events-calendar' ), implode( ', ', AiAbilities::ADAPTER_VERSIONS ) ) ) . '</p>';
+			return;
+		}
+		/* translators: %s: active adapter version. */
+		echo '<p>' . esc_html( sprintf( __( 'WordPress MCP Adapter %s is active.', 'mime-simple-events-calendar' ), constant( 'WP_MCP_VERSION' ) ) ) . '</p>';
+		if ( AiAccess::enabled() ) {
 			echo '<p>' . esc_html__( 'Connection address:', 'mime-simple-events-calendar' ) . ' <code>' . esc_html( rest_url( 'wpse-mcp/v1/events' ) ) . '</code></p>';
 		}
 	}

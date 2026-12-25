@@ -1,9 +1,9 @@
 # Product roadmap
 
 **Status:** active planning contract
-**Last reviewed:** 15 December 2026 (2.0.0)
+**Last reviewed:** 25 December 2026 (2.0.1)
 **Current release:** 2.0.0
-**Active phase:** Maintenance and feedback
+**Active phase:** 2.0.1 release qualification (ADR-119)
 
 This roadmap translates real-world feedback and exploratory testing into ordered,
 reviewable work. The normative behaviour of the current plugin remains defined in

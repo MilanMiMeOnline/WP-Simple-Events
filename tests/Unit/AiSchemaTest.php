@@ -13,6 +13,7 @@ use MiMe\WPSimpleEvents\Abilities\AiAccess;
 use MiMe\WPSimpleEvents\Abilities\AiSchema;
 use MiMe\WPSimpleEvents\Tests\Support\WordPressState;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
@@ -80,15 +81,49 @@ final class AiSchemaTest extends TestCase {
 		self::assertInstanceOf( \WP_Error::class, $guard->validate_input( true, array( 'category_ids' => array( '12' ) ), 'wpse-events/create-draft' ) );
 	}
 
-	/** An installed but unqualified adapter must leave AI unavailable. */
+	/**
+	 * Supported releases and unqualified inputs.
+	 *
+	 * @return array<string,array{string|int,bool}>
+	 */
+	public static function adapters(): array {
+		return array(
+			'previous'   => array( '0.7.3', true ),
+			'current'    => array( '0.7.4', true ),
+			'old'        => array( '0.7.2', false ),
+			'future'     => array( '0.7.5', false ),
+			'prerelease' => array( '0.7.4-rc.1', false ),
+			'malformed'  => array( 74, false ),
+		);
+	}
+
+	/**
+	 * Both the official adapter class and an exact version are required.
+	 *
+	 * @param string|int $version Reported adapter version.
+	 * @param bool       $supported Expected availability.
+	 */
+	#[DataProvider( 'adapters' )]
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
-	public function test_old_adapter_cannot_enable_ai(): void {
+	public function test_adapter_compatibility( string|int $version, bool $supported ): void {
+		WordPressState::reset();
+		WordPressState::set_option( AiAccess::OPTION, true );
+		self::assertFalse( AiAbilities::adapter_available() );
+		define( 'WP_MCP_VERSION', $version ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Reproduce the official adapter constant inside this isolated test process.
 		self::assertFalse( AiAbilities::adapter_available() );
 		class_alias( AiSchema::class, 'WP\MCP\Core\McpAdapter' );
-		define( 'WP_MCP_VERSION', '0.7.2' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Reproduce the official adapter constant inside this isolated test process.
 		self::assertTrue( class_exists( 'WP\MCP\Core\McpAdapter' ) );
-		self::assertFalse( AiAbilities::adapter_available() );
+		self::assertSame( $supported, AiAbilities::adapter_available() );
+		ob_start();
+		( new \MiMe\WPSimpleEvents\Abilities\AiSettings() )->description();
+		$html = (string) ob_get_clean();
+		self::assertSame( $supported, str_contains( $html, 'wpse-mcp/v1/events' ) );
+		if ( $supported ) {
+			self::assertStringContainsString( 'Adapter ' . $version . ' is active', $html );
+		} else {
+			self::assertStringContainsString( 'not supported', $html );
+		}
 	}
 
 	/** Existing sites do not gain an active AI surface through an upgrade. */

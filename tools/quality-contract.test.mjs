@@ -298,9 +298,20 @@ test( 'keeps public GitHub release notes consistent and user-facing', () => {
 	);
 } );
 
-test( 'qualifies the optional MCP adapter on both supported WordPress baselines', () => {
+test( 'qualifies the optional MCP adapter on both supported WordPress baselines', async () => {
+	const adapters = JSON.parse( await readFile( new URL( './mcp-adapter.json', import.meta.url ), 'utf8' ) );
+	const versions = adapters.releases.map( ( release ) => release.version );
+	assert.deepEqual( versions, [ '0.7.3', '0.7.4' ] );
+	assert.equal( adapters.default, '0.7.4' );
+	for ( const release of adapters.releases ) {
+		assert.equal( release.url, 'https://github.com/WordPress/mcp-adapter/releases/download/v' + release.version + '/mcp-adapter.zip' );
+		assert.match( release.sha256, /^[a-f0-9]{64}$/ );
+	}
+	const mcp = qualityWorkflow.split( '\n  mcp:\n' )[ 1 ].split( '\n  performance:' )[ 0 ];
+	assert.ok( mcp.includes( "adapter: ['" + versions.join( "', '" ) + "']" ) );
+	assert.ok( mcp.includes( 'WPSE_MCP_ADAPTER_VERSION: ${{ matrix.adapter }}' ) );
 	assert.match( qualityWorkflow, /^  mcp:$/m );
-	assert.match( qualityWorkflow, /wordpress: \['6\.9', '7\.2'\]/ );
+	assert.match( mcp, /wordpress: \['6\.9', '7\.2'\]/ );
 	assert.match( qualityWorkflow, /^      - run: npm run test:mcp$/m );
 	assert.match( qualityWorkflow, /^          WPSE_MCP_RUNTIME: docker$/m );
 	assert.equal( packageManifest.scripts[ 'test:mcp' ], 'node tools/mcp-playground.mjs' );
