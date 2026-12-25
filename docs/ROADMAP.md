@@ -2,8 +2,8 @@
 
 **Status:** active planning contract
 **Last reviewed:** 25 December 2026 (2.0.1)
-**Current release:** 2.0.0
-**Active phase:** 2.0.1 release qualification (ADR-119)
+**Current release:** 2.0.1
+**Active phase:** Maintenance and compatibility monitoring
 
 This roadmap translates real-world feedback and exploratory testing into ordered,
 reviewable work. The normative behaviour of the current plugin remains defined in
@@ -25,6 +25,13 @@ Work proceeds in this order:
 Interactive maps, geocoding, ticketing and attendee management remain outside the
 roadmap. The plugin continues to favor a small, native WordPress core over a broad
 event-management suite.
+
+## 2.0.1 — Adapter compatibility (released 25 December 2026)
+
+MiMe supports WordPress MCP Adapter 0.7.4 and 0.7.3. All four combinations
+with WordPress 6.9 and 7.2 passed. The optional connection stays off by
+default. See the [qualification and publication report](QA-REPORT-2.0.1.md)
+and [adapter review procedure](RELEASE-PROCESS.md#adapter-review).
 
 ## 2.0.0 — Optional event management with MCP (released 15 December 2026)
 
