@@ -61,7 +61,7 @@ failing security-contract test before implementation.
 ## Optional authenticated AI connection (2.0.0)
 
 The integration is single-site only and disabled by default. The separate official
-MCP Adapter 0.7.3 exposes `/wpse-mcp/v1/events` only after opt-in. The adapter
+MCP Adapter 0.7.3 (also 0.7.4 from MiMe 2.0.1) exposes `/wpse-mcp/v1/events` only after opt-in. The adapter
 owns protocol sessions; MiMe has no payload logging or observability handler.
 Transport and every ability execution require a signed-in account with
 `wpse_use_ai` and `edit_wpse_events`. Create also requires

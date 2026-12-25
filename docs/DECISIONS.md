@@ -2629,3 +2629,32 @@ reviewed beta with release metadata and documentation changes only. Keep the
 default-off permissions and the same adapter version. Compare the runtime
 against the reviewed ZIP and require the complete release gates before merge
 and publication. See [the release report](QA-REPORT-2.0.0.md).
+
+## ADR-118: Qualify two MCP Adapter releases for MiMe 2.0.1
+
+25 December 2026. Preserve 0.7.3 and add official WordPress MCP Adapter
+0.7.4, which masks callback exception details. Keep exact version checks and
+require the adapter class. Refuse missing, malformed, prerelease and unknown
+versions. Show a distinct settings message for an unsupported active version.
+Keep the existing endpoint, protocol negotiation, roles, three opt-ins,
+private event protection and confirmation rules unchanged. No data migration.
+
+Pin both release ZIP digests in the development manifest. Test both against
+WordPress 6.9 and 7.2, including authenticated Docker concurrency, first with
+the old adapter and then the new one. Use 0.7.4 by default for local tests.
+Review the adapter changelog, security notices, upstream checksums and Abilities
+API compatibility weekly. New versions require explicit qualification. Do not
+contact a registry or change another plugin at runtime.
+
+Update local PHP and Node patch versions, refresh the development CSS parser
+and semver resolutions, and retain ADR-100's reviewed fork. Keep bundled
+calendar libraries unchanged. Include the verified 2.0.0 ZIP in upgrade tests.
+Prepare a local beta only. No public release or deployment is authorized.
+
+## ADR-119: Release MiMe 2.0.1
+
+On 25 December 2026 the owner authorized publication of the reviewed
+2.0.1-beta.1 to GitHub and WordPress.org. Promote the qualified adapter
+allowlist and development dependency fixes without changing behavior or
+permissions. Compare the final runtime with the beta and repeat release
+qualification before distribution. See the [release report](QA-REPORT-2.0.1.md).

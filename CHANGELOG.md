@@ -2,6 +2,12 @@
 
 All notable changes to MiMe Simple Events and Calendar are documented here.
 
+## [2.0.1] - 2026-12-25
+
+- Support WordPress MCP Adapter 0.7.4 alongside 0.7.3. Explain unsupported versions in Events > Settings.
+- Qualify both adapter versions on both WordPress baselines and add the 2.0.0 upgrade path.
+- Update development tooling for Node.js, semver and postcss-selector-parser.
+
 ## [2.0.0] - 2026-12-15
 
 ### Added

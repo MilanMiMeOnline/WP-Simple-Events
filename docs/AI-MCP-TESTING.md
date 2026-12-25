@@ -1,7 +1,17 @@
-# MiMe 2.0.0 testen met Codex
+# MiMe 2.0.1 testen met Codex
 
 Gebruik een aparte testsite en fictieve gegevens. Je AI-aanbieder kan de
 eventinformatie verwerken die je via je client opvraagt of invult.
+
+## Welke versies werken samen?
+
+| MiMe | WordPress | WordPress MCP Adapter |
+| --- | --- | --- |
+| 2.0.0 | 6.9 en 7.2 getest | 0.7.3 |
+| 2.0.1 | 6.9 en 7.2 getest | 0.7.3 en 0.7.4 |
+
+Werk bij een bestaande koppeling eerst MiMe bij en daarna de adapter.
+De kalender blijft ook werken als de koppeling uit staat.
 
 ## Probeer de volledige route
 
@@ -44,9 +54,12 @@ De gewone eventpagina blijft je bestaande template gebruiken.
 
 ## Eigen testsite aansluiten
 
-1. Installeer MiMe 2.0.0 en de officiële **WordPress MCP Adapter 0.7.3**
+1. Installeer eerst MiMe 2.0.1 en daarna de officiële **WordPress MCP Adapter 0.7.4**
    op een aparte single-site WordPress-installatie (6.9 of getest 7.2, PHP 8.2+).
-   [Officiële adapterdownload](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.3).
+   [Officiële adapterdownload](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.4).
+   Ook 0.7.3 blijft werken. Bij een upgrade vanaf MiMe 2.0.0 test je eerst
+   met 0.7.3 en dan met 0.7.4. Controleer in de instellingen de actieve
+   versie. De URL en de rechten van de verbinding blijven gelijk.
 2. Zet onder **Events > Settings > AI assistance via MCP** de verbinding aan
    en sla op. Kopieer het daar getoonde verbindingsadres.
 3. Maak onder **Users** een aparte gebruiker met de rol **MiMe AI draft assistant**.
@@ -61,7 +74,7 @@ De gewone eventpagina blijft je bestaande template gebruiken.
    voer de opdrachten hierboven uit. De instellingen en rol bepalen welke acties mogen.
 
 Bij nieuwe installatie en bij een upgrade vanaf 1.1.x staat de verbinding uit.
-Een eerder bewust ingeschakelde beta-instelling blijft bij herinstallatie behouden. Zonder adapter blijven de
+Bij een update van 2.0.0 blijven de bestaande instellingen behouden. Zonder adapter blijven de
 gewone pluginfuncties werken. Deze koppeling weigert andere adapterversies en
 multisite; dat is een kwalificatiegrens, geen eis voor gewone kalenderfuncties.
 
@@ -86,7 +99,7 @@ de eigen tijdelijke map verwijderen.
 
 Deze eenvoudige lokale demo gebruikt één WordPress Playground-worker.
 De aparte technische controles gebruiken Docker met MariaDB om ook gelijktijdige
-aanvragen te testen; de testmatrix omvat WordPress 6.9 en 7.2.
+aanvragen te testen; de testmatrix omvat WordPress 6.9 en 7.2 met zowel adapter 0.7.3 als 0.7.4.
 
 ## Codex-aansluitprofiel
 

@@ -29,7 +29,10 @@ and release contracts for MiMe Simple Events and Calendar.
 - [1.1 stable qualification](QA-REPORT-1.1.0.md) — owner acceptance, final checks and publication.
 - [1.1 local beta qualification](QA-REPORT-1.1.0-beta.1.md) — FullCalendar 7
   compatibility evidence and the owner test checklist; not a public release.
-- [2.0.0 MCP setup guide](AI-MCP-TESTING.md) — setup, draft assistance, editing and publishing.
+- [2.0.1 release report](QA-REPORT-2.0.1.md) — qualification and distribution.
+- [2.0.1 release notes](RELEASE-NOTES-2.0.1.md) — public announcement.
+- [2.0.1 beta qualification](QA-REPORT-2.0.1-beta.1.md) — adapter compatibility and upgrade results.
+- [2.x MCP setup guide](AI-MCP-TESTING.md) — setup, draft assistance, editing and publishing.
 - [2.0.0 beta QA report](QA-REPORT-2.0.0-beta.1.md) — pre-release evidence.
 - [2.0.0 release report](QA-REPORT-2.0.0.md) — qualification and publication.
 - [2.0.0 release notes](RELEASE-NOTES-2.0.0.md) — public announcement.

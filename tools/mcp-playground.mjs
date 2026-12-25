@@ -9,8 +9,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve( dirname( fileURLToPath( import.meta.url ) ), '..' );
+const adapters = JSON.parse( readFileSync( join( root, 'tools/mcp-adapter.json' ), 'utf8' ) );
+const requestedAdapter = process.env.WPSE_MCP_ADAPTER_VERSION ?? adapters.default;
+const adapter = adapters.releases.find( ( release ) => release.version === requestedAdapter );
+assert.ok( adapter, 'Select an explicitly qualified MCP Adapter version.' );
 const directory = await mkdtemp( join( tmpdir(), 'mime-mcp-qualification-' ) );
-const adapter = JSON.parse( readFileSync( join( root, 'tools/mcp-adapter.json' ), 'utf8' ) );
+process.stdout.write( 'Qualifying WordPress MCP Adapter ' + adapter.version + '\n' );
 const token = randomBytes( 32 ).toString( 'hex' );
 const port = Number( process.env.WPSE_MCP_PORT ?? 8892 );
 assert.ok( Number.isInteger( port ) && port >= 1024 && port <= 65535 );

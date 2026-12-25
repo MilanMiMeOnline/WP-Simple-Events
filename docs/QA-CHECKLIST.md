@@ -45,6 +45,10 @@ Use the applicable items before every handoff. Record anything not tested and wh
 
 ## Optional MCP workflow
 
+- [ ] Compare supported versions with the official releases, test manifest and CI matrix.
+- [ ] Verify every WordPress and adapter pair. Upgrade MiMe first, then the adapter, retaining an existing draft and its permissions.
+- [ ] Check the active version in Settings and confirm no endpoint is shown for a missing or unqualified adapter.
+
 - [ ] Verify all three switches default off and the original draft role cannot publish.
 - [ ] Create, edit, publish, reopen anonymously and confirm a live edit.
 - [ ] Reject stale versions, locked events, other authors, protected and recurring events.

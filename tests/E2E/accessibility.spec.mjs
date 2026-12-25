@@ -331,7 +331,8 @@ test( 'AI assistance defaults off and explains setup without the optional adapte
 	await editing.focus();
 	await page.keyboard.press( 'Space' );
 	await expect( editing ).toBeChecked();
-	await expect( page.getByText( 'To connect an AI assistant, install and activate the official WordPress MCP Adapter 0.7.3 plugin.', { exact: false } ) ).toBeVisible();
+	await expect( page.getByText( 'To connect an AI assistant, install and activate the official WordPress MCP Adapter plugin.', { exact: false } ) ).toBeVisible();
+	await expect( page.getByText( 'Supported versions: 0.7.3, 0.7.4.', { exact: true } ) ).toBeVisible();
 	await expect( page.getByText( 'Turning off draft assistance blocks all MiMe AI actions. To disconnect the account, revoke its Application Password under Users and review its WordPress role.', { exact: false } ) ).toBeVisible();
 	await expect( field ).toHaveAccessibleDescription( /Leave publishing off to review each draft in WordPress/ );
 	await expect( editing ).toHaveAccessibleDescription( /also needs publishing access/ );

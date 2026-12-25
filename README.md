@@ -37,7 +37,7 @@ WordPress shows no additional approval screen for confirmed MCP requests.
 Use WordPress to edit recurring events and page layouts.
 
 The optional integration requires a single WordPress site, a compatible
-client and the separate [WordPress MCP Adapter 0.7.3](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.3).
+client and the separate [WordPress MCP Adapter 0.7.4](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.4) (0.7.3 also works).
 See the [setup and test guide in Dutch](docs/AI-MCP-TESTING.md)
 and [permission matrix](docs/SECURITY-PERMISSION-MATRIX.md).
 

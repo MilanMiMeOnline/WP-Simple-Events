@@ -4,7 +4,7 @@ Tags: events, calendar, event management, schedule, blocks
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Open the draft in WordPress, check the details and publish it yourself. Your exi
 
 You can also let the assistant edit and publish its own one-off events. Try asking, “Move Friday Night Jazz to 9 pm. Keep everything else as it is.” If another editor has changed the event in the meantime, MiMe stops the update so the assistant can check the latest details.
 
-**AI assistance is off by default.** Editing and publishing have separate settings. To connect an assistant, you need a single-site WordPress installation, the separate [WordPress MCP Adapter 0.7.3](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.3) and a compatible AI client. The calendar works without an AI account or adapter.
+**AI assistance is off by default.** Editing and publishing have separate settings. To connect an assistant, you need a single-site WordPress installation, the separate [WordPress MCP Adapter 0.7.4](https://github.com/WordPress/mcp-adapter/releases/tag/v0.7.4) (0.7.3 also works) and a compatible AI client. The calendar works without an AI account or adapter.
 
 = Change one date or the whole series =
 
@@ -88,7 +88,7 @@ Your existing events, recurring schedules, settings and templates stay in place.
 
 = How do I connect an AI assistant? =
 
-On a single WordPress site, install and activate WordPress MCP Adapter 0.7.3. Go to **Events > Settings > AI assistance via MCP**, select **Enable AI draft assistance** and save. Copy the connection address shown there.
+On a single WordPress site, install and activate WordPress MCP Adapter 0.7.4 or 0.7.3. If you already use 0.7.3, update MiMe first. Go to **Events > Settings > AI assistance via MCP**, select **Enable AI draft assistance** and save. Copy the connection address shown there.
 
 Under **Users**, create a separate account with the **MiMe AI draft assistant** role. Generate an Application Password for that account. Use the connection address and those credentials in a compatible MCP client over HTTPS. Never use an administrator account or paste a password into a chat.
 
@@ -158,6 +158,9 @@ See the [troubleshooting guide](https://github.com/MilanMiMeOnline/WP-Simple-Eve
 6. Build a calendar or event list in Elementor.
 
 == Changelog ==
+
+= 2.0.1 =
+* Connect with WordPress MCP Adapter 0.7.4 or keep using 0.7.3. Events > Settings now explains when an active adapter version is unsupported.
 
 = 2.0.0 =
 * Turn an invitation into a WordPress draft with a compatible AI assistant using MCP.
@@ -275,6 +278,9 @@ See the [troubleshooting guide](https://github.com/MilanMiMeOnline/WP-Simple-Eve
 * Expose Edit with Elementor for individual Events on compatible Elementor installations.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Update MiMe before switching to WordPress MCP Adapter 0.7.4. Version 0.7.3 remains supported. Your events and AI permissions stay as they are. If you only use the calendar, no setup is needed.
 
 = 2.0.0 =
 You can now draft, edit and publish one-off events with a connected AI assistant. AI is off by default. Your events, recurring schedules and templates stay in place. No setup is needed to keep using your calendar.

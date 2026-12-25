@@ -14,9 +14,10 @@ use WP_Error;
 
 /** Registers the optional abilities and the dedicated, private MCP server. */
 final class AiAbilities {
-	public const ACTIONS         = array( 'get-context', 'search-events', 'get-event', 'list-terms', 'create-draft', 'update-event', 'publish-event' );
-	public const SERVER          = 'wpse-events';
-	public const ADAPTER_VERSION = '0.7.3';
+	public const ACTIONS          = array( 'get-context', 'search-events', 'get-event', 'list-terms', 'create-draft', 'update-event', 'publish-event' );
+	public const SERVER           = 'wpse-events';
+	public const ADAPTER_VERSION  = '0.7.4';
+	public const ADAPTER_VERSIONS = array( '0.7.3', self::ADAPTER_VERSION );
 
 	/** Wire explicit lifecycle hooks; the constructor performs no work. */
 	public function register(): void {
@@ -64,9 +65,9 @@ final class AiAbilities {
 		);
 	}
 
-	/** Return whether the separately installed adapter matches the qualified beta. */
+	/** Return whether the separately installed adapter matches a qualified release. */
 	public static function adapter_available(): bool {
-		return defined( 'WP_MCP_VERSION' ) && self::ADAPTER_VERSION === constant( 'WP_MCP_VERSION' ) && class_exists( 'WP\\MCP\\Core\\McpAdapter' );
+		return defined( 'WP_MCP_VERSION' ) && in_array( constant( 'WP_MCP_VERSION' ), self::ADAPTER_VERSIONS, true ) && class_exists( 'WP\\MCP\\Core\\McpAdapter' );
 	}
 
 	/** Register only the seven fixed abilities, never generic REST mutation. */
